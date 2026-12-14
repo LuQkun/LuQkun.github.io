@@ -1,0 +1,1840 @@
+<!DOCTYPE html>
+<!-- © 2026 Luqmanul Hafiz Ahmad Fairul · https://luqkun.github.io
+     Design, content and code: all rights reserved (see LICENSE). Read it and learn from it, but please don't republish it as your own. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net/npm/zxcvbn@4.4.2/dist/zxcvbn.js; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://avatars.githubusercontent.com; connect-src https://api.github.com https://api.pwnedpasswords.com; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luqmanul Hafiz · Cybersecurity Portfolio</title>
+<meta name="claude:search" content="A dark single-page portfolio for a BCSS student focused on cybersecurity, web development and databases. It has case studies of real projects (an AI model being built to flag vulnerable Python code by CWE, a Django app built against the OWASP Top 10, an IoT vaccine-fridge monitor, a Flutter app interface and a face recognition analysis), live GitHub repositories, a password strength and breach checker, in-browser security tools (encoder and decoder, JWT decoder, hash tools, password generator, CVSS 3.1 calculator), a spot-the-vulnerability code game, a terminal and a Ctrl+K command palette.">
+<meta name="description" content="BCSS student focused on cybersecurity. Case studies: an AI Python vulnerability detector, a Django app built for the OWASP Top 10 and IoT security monitoring.">
+<meta name="author" content="Luqmanul Hafiz Ahmad Fairul">
+<meta name="theme-color" content="#0b0c0f">
+<!-- Live address: update these if the site is hosted somewhere other than https://luqkun.github.io/ -->
+<link rel="canonical" href="https://luqkun.github.io/">
+<link rel="me" href="https://github.com/LuQkun">
+<link rel="me" href="https://www.linkedin.com/in/luqmanul-hafiz-ahmad-fairul-4256b7325">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Luqmanul Hafiz">
+<meta property="og:title" content="Luqmanul Hafiz · Cybersecurity &amp; Web Development">
+<meta property="og:description" content="BCSS student focused on cybersecurity. Case studies: an AI Python vulnerability detector, a Django app built for the OWASP Top 10 and IoT security monitoring.">
+<meta property="og:url" content="https://luqkun.github.io/">
+<meta property="og:image" content="https://luqkun.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Luqmanul Hafiz Ahmad Fairul, BCSS student focused on cybersecurity, web development and databases.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","url":"https://luqkun.github.io/","name":"Luqmanul Hafiz · Cybersecurity Portfolio","mainEntity":{"@type":"Person","@id":"https://luqkun.github.io/#me","name":"Luqmanul Hafiz Ahmad Fairul","alternateName":"Luqman Hafiz","url":"https://luqkun.github.io/","image":"https://luqkun.github.io/og.png","description":"BCSS student focused on cybersecurity, web development and databases.","sameAs":["https://www.linkedin.com/in/luqmanul-hafiz-ahmad-fairul-4256b7325","https://github.com/LuQkun"],"knowsAbout":["Cybersecurity","OWASP Top 10","Penetration testing","SAST","DAST","Risk assessment","CIA triad","Web development","JavaScript","Python","PHP","HTML","CSS","SQL","Node.js","Flutter","MySQL","SQLite"]},"author":{"@id":"https://luqkun.github.io/#me"},"copyrightHolder":{"@id":"https://luqkun.github.io/#me"},"copyrightYear":2026}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23ecebe6'/%3E%3Ccircle cx='13' cy='13' r='9' fill='%23ff4b36'/%3E%3Crect x='22' y='4' width='14' height='14' fill='%23ffc21a'/%3E%3Cpath d='M4 36L18 22V36Z' fill='%235b84ff'/%3E%3Cpath d='M22 22h14v14A14 14 0 0 1 22 22z' fill='%230b0c0f'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;
+--bg:#0b0c0f;--bg2:#0f1115;--card:#14161b;--card2:#1b1e25;--line:#252830;--line2:#353a45;
+--ink:#ecebe6;--mute:#a3a7af;--dim:#868b95;--trk:#23262e;--glint:rgba(255,255,255,.13);
+--night:#070709;--bband:#0c1530;--rband:#160b0a;--bgx:var(--bg);
+--red:#ff4b36;--blue:#5b84ff;--yel:#ffc21a;
+--f:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+--d:'Syne','Arial Black',system-ui,sans-serif;
+--m:'JetBrains Mono',ui-monospace,'SFMono-Regular',Menlo,monospace;
+--spring:cubic-bezier(.3,1.5,.5,1);
+--out:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+::selection{background:var(--red);color:#111}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+h1,h2,h3{font-family:var(--d);line-height:1.05;margin:0;font-weight:800}
+h2{font-size:clamp(34px,4.4vw,52px);letter-spacing:-.01em}
+p{margin:0 0 1em}
+.px,.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band{padding-block:clamp(56px,7vw,104px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.sub{color:var(--mute);max-width:40em;margin:12px 0 0}
+.note{font-size:14px;color:var(--dim);margin-top:14px}
+.scroll{overflow-x:auto}
+.band,.now{overflow-x:clip}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+[hidden]{display:none!important}
+.orig{margin:0;padding:10px 20px;background:var(--yel);color:#111;font:600 14px/1.45 var(--f);text-align:center}
+.orig a{color:#111;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.skip{position:fixed;left:12px;top:-64px;z-index:100;padding:12px 18px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none;transition:top .2s}
+.skip:focus{top:12px}
+main:focus{outline:none}
+
+/* shared micro-interaction parts */
+.swap{display:inline-grid;overflow:hidden;vertical-align:bottom}
+.swap>span{grid-area:1/1;white-space:nowrap}
+.swap>span.in{animation:sin .42s var(--spring) both}
+.swap>span.out{animation:sout .3s cubic-bezier(.6,0,.8,.4) both}
+@keyframes sin{from{transform:translateY(110%);opacity:0}}
+@keyframes sout{to{transform:translateY(-110%);opacity:0}}
+.num .w{display:inline-block;white-space:nowrap}
+.num .w>span{display:inline-block}
+.num span.p{animation:pop .5s cubic-bezier(.2,1.5,.4,1) both;animation-delay:calc(var(--i)*35ms)}
+@keyframes pop{from{transform:translateY(60%) scale(.4);opacity:0}}
+.shim{--a:var(--dim);--b:var(--ink);background:linear-gradient(100deg,var(--a) 40%,var(--b) 50%,var(--a) 60%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shim 2.4s linear infinite}
+@keyframes shim{from{background-position:100% 0}to{background-position:0 0}}
+.org{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none}
+.org::before,.org::after{content:'';position:absolute;top:-25%;bottom:-25%;left:-100%;width:300%;background:radial-gradient(16% 38% at 30% 42%,var(--glint),transparent 70%),radial-gradient(11% 30% at 52% 66%,var(--glint),transparent 70%),radial-gradient(20% 34% at 76% 30%,var(--glint),transparent 72%);opacity:.5;animation:drift 5.5s ease-in-out infinite alternate}
+.org::after{opacity:.35;animation:drift2 7.3s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateX(-22%)}to{transform:translateX(26%)}}
+@keyframes drift2{from{transform:translateX(24%) rotate(8deg)}to{transform:translateX(-24%) rotate(-6deg)}}
+.skel{display:block;height:12px;width:82%;margin-top:10px;background:var(--trk);position:relative;overflow:hidden}
+.skel.s2{width:56%}
+.skel::after{content:'';position:absolute;inset:0 -100%;background:radial-gradient(26% 160% at 32% 50%,var(--glint),transparent 70%),radial-gradient(16% 130% at 66% 40%,var(--glint),transparent 70%);animation:drift 1.3s ease-in-out infinite alternate}
+.okc{width:44px;height:44px;flex:none;fill:none;stroke:var(--oc,var(--blue));stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.okc circle,.okc path{stroke-dasharray:1;animation:draw .5s cubic-bezier(.6,0,.2,1) both}
+.okc path{animation-delay:.32s}
+.okc.bad{--oc:var(--red)}
+@keyframes draw{from{stroke-dashoffset:1}}
+.shake{animation:shake .45s cubic-bezier(.36,.07,.19,.97) both}
+@keyframes shake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-8px)}40%,60%{transform:translateX(8px)}}
+.cf{position:fixed;z-index:80;pointer-events:none}
+.cf.c{border-radius:50%}
+.cf.t{clip-path:polygon(50% 0,100% 100%,0 100%)}
+.more{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:14px;min-height:44px;margin-top:16px;padding:0;border:0;background:none;color:var(--ink);font:700 16px var(--f);text-decoration:none;cursor:pointer}
+.more::before{content:'';position:absolute;z-index:-1;right:0;top:0;width:44px;height:100%;background:var(--ink);transition:width .45s cubic-bezier(.7,0,.2,1)}
+.more>span{transition:padding .45s cubic-bezier(.7,0,.2,1),color .3s}
+.more i{width:44px;height:44px;display:grid;place-items:center;overflow:hidden;color:var(--bg)}
+.more i svg{grid-area:1/1;width:18px;height:18px;transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.more i svg+svg{transform:translateX(-220%)}
+.more:hover::before,.more:focus-visible::before{width:100%}
+.more:hover>span,.more:focus-visible>span{color:var(--bg);padding-left:16px}
+.more:hover i svg,.more:focus-visible i svg{transform:translateX(220%)}
+.more:hover i svg+svg,.more:focus-visible i svg+svg{transform:none}
+
+/* nav */
+nav{--nb:var(--bg);--nt:var(--ink);position:sticky;top:0;z-index:20;background:var(--nb);color:var(--nt);border-bottom:1px solid var(--line);transition:background-color .45s}
+nav[data-sec=skills]{--nb:var(--bband)}
+nav[data-sec=github]{--nb:var(--night)}
+nav[data-sec=education]{--nb:var(--bg2)}
+nav[data-sec=lab]{--nb:var(--bg2)}
+nav[data-sec=terminal]{--nb:var(--rband)}
+nav[data-sec=contact]{--nb:var(--night)}
+.prog{position:absolute;left:0;right:0;bottom:-1px;height:2px;pointer-events:none;background:linear-gradient(90deg,var(--red) 0 50%,var(--blue) 50%);clip-path:inset(0 calc((1 - var(--sp,0))*100%) 0 0)}
+nav .wrap{display:flex;align-items:center;gap:16px;height:64px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font:800 18px var(--d);flex:none}
+.navl{display:flex;margin-left:auto;scrollbar-width:none}
+.navl a{flex:none;text-decoration:none;padding:10px 12px;font-size:15px;font-weight:500;color:var(--mute);transition:color .2s,box-shadow .2s}
+.navl a:hover{color:var(--ink)}
+.navl a.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--red)}
+@media(max-width:1024px){.navl a{padding:10px 9px}}
+@media(max-width:900px){.logo span{display:none}}
+.navl[data-f="r"]{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent)}
+.navl[data-f="l"]{-webkit-mask-image:linear-gradient(90deg,transparent,#000 32px);mask-image:linear-gradient(90deg,transparent,#000 32px)}
+.navl[data-f="lr"]{-webkit-mask-image:linear-gradient(90deg,transparent,#000 32px,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(90deg,transparent,#000 32px,#000 calc(100% - 32px),transparent)}
+
+/* hero */
+.hero{position:relative;isolation:isolate;padding-block:clamp(40px,6vw,88px)}
+.hero::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(rgba(236,235,230,.08) 1px,transparent 1.6px) 0 0/22px 22px;-webkit-mask-image:radial-gradient(60% 75% at 72% 42%,#000,transparent);mask-image:radial-gradient(60% 75% at 72% 42%,#000,transparent)}
+.hero::after{content:'';position:absolute;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(42% 55% at 76% 38%,rgba(91,132,255,.13),transparent 70%),radial-gradient(34% 45% at 6% 88%,rgba(255,75,54,.08),transparent 70%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+h1{font-size:clamp(40px,5.4vw,70px);letter-spacing:-.02em}
+h1 .ln{display:block;overflow:hidden;padding:0 .05em .1em;margin:0 -.05em -.1em}
+h1 .ln>span{display:block;animation:rise .9s var(--out) both}
+h1 .ln:nth-child(2)>span{animation-delay:.08s}
+h1 .ln:nth-child(3)>span{animation-delay:.16s}
+@keyframes rise{from{transform:translateY(108%)}}
+h1 .ol{color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+.fade{animation:fup .8s var(--out) both}
+@keyframes fup{from{opacity:0;transform:translateY(14px)}}
+.role{font-size:clamp(18px,1.6vw,21px);max-width:28em;margin:24px 0 22px;color:var(--mute);animation-delay:.3s}
+.role b{color:var(--ink);font-weight:700}
+.avrow{display:flex;align-items:center;gap:16px;margin-bottom:26px;animation-delay:.4s}
+.avs{display:flex;padding-left:12px;cursor:pointer}
+.av{position:relative;width:46px;height:46px;margin-left:-12px;border-radius:50%;border:3px solid var(--bg);background:var(--c);color:var(--t);display:grid;place-items:center;font:700 12px var(--m);letter-spacing:-.02em;transition:margin .45s var(--spring),padding .45s var(--spring),transform .3s var(--spring)}
+.av:not(:last-child){padding-right:9px}
+.avs:hover .av,.avs.open .av,.avs:focus-within .av{margin-left:4px;padding-right:0}
+.av:hover,.av:focus-visible{transform:translateY(-7px)}
+.av::after{content:attr(data-n);position:absolute;bottom:calc(100% + 10px);left:50%;translate:-50% 6px;opacity:0;white-space:nowrap;background:var(--card2);color:var(--ink);border:1px solid var(--line2);font:600 13px var(--f);padding:5px 10px;pointer-events:none;transition:opacity .2s,translate .3s var(--spring)}
+.av:hover::after,.av:focus-visible::after{opacity:1;translate:-50% 0}
+.avrow small{color:var(--dim);font-size:15px}
+.links{display:flex;flex-wrap:wrap;gap:10px;animation-delay:.5s}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:50px;padding:6px 18px 6px 6px;border:1px solid var(--line2);background:var(--card);text-decoration:none;font-weight:600;transition:transform .2s,box-shadow .2s,border-color .2s}
+.btn:hover{transform:translate(-3px,-3px);border-color:var(--mute);box-shadow:4px 4px 0 -1px var(--bgx),4px 4px 0 0 var(--mute)}
+.ic{width:36px;height:36px;flex:none;display:grid;place-items:center;background:var(--c);color:var(--t)}
+.ic svg{width:19px;height:19px}
+.artcol{width:100%;max-width:560px;justify-self:end}
+.art{--mx:0;--my:0;position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:1px;aspect-ratio:1;background:var(--line2);border:1px solid var(--line2);box-shadow:0 40px 80px -40px rgba(0,0,0,.9);transform:perspective(1100px) rotateX(calc(var(--my)*-5deg)) rotateY(calc(var(--mx)*7deg));transition:transform .5s var(--out)}
+.art::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(circle at calc(50% + var(--mx)*45%) calc(50% + var(--my)*45%),rgba(255,255,255,.16),transparent 55%);opacity:0;transition:opacity .4s}
+.art.live::after{opacity:1}
+.cell{background:var(--cb);overflow:hidden;cursor:pointer;transition:background-color .5s}
+.sh{display:block;width:100%;height:100%;background:var(--sc);transform:translate(calc(var(--mx)*var(--dp)*1px),calc(var(--my)*var(--dp)*1px)) rotate(calc((var(--r) + var(--sr,0)*var(--sd,1))*1deg));transition:transform .6s var(--out),background-color .5s,border-radius .5s}
+.s-circ{clip-path:circle(36% at 50% 50%)}
+.s-quarter{border-radius:100% 0 0 0}
+.s-half{clip-path:circle(50% at 50% 100%)}
+.s-tri{clip-path:polygon(50% 12%,90% 88%,10% 88%)}
+.s-sq{clip-path:inset(24%)}
+.s-leaf{border-radius:0 100% 0 100%}
+.s-ring{background:radial-gradient(circle closest-side,transparent 52%,var(--sc) 53% 84%,transparent 85%)}
+.s-stripe{background:repeating-linear-gradient(90deg,var(--sc) 0 10%,transparent 10% 20%)}
+.s-dots{background:radial-gradient(circle,var(--sc) 0 28%,transparent 30%) 0 0/25% 25%}
+.pic{grid-column:2/4;grid-row:2/4;position:relative;display:grid;place-items:center;overflow:hidden;background:var(--pb,var(--card2));color:var(--pt,var(--ink));transition:background-color .5s,color .5s}
+.ring{position:absolute;inset:0;width:100%;height:100%;animation:spin 40s linear infinite}
+.ring text{font:600 13px var(--m);fill:currentColor}
+@keyframes spin{to{transform:rotate(1turn)}}
+.face{position:relative;width:70%;aspect-ratio:1;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;overflow:hidden}
+.face .org{--glint:rgba(255,255,255,.4)}
+.ph{position:relative;text-align:center;font:800 clamp(34px,5.4vw,68px)/1 var(--d)}
+.face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.artbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:14px}
+.tip{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:15px}
+.tip svg{width:40px;height:30px;flex:none;color:var(--red)}
+.mix{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid var(--line2);background:var(--card);color:var(--ink);font-weight:600;transition:transform .2s,border-color .2s}
+.mix:hover{border-color:var(--mute)}
+.mix svg{width:18px;height:18px;transition:transform .45s var(--spring)}
+.mix:hover svg{transform:rotate(180deg)}
+.mix:active{transform:scale(.96)}
+@media(max-width:880px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.artcol{justify-self:center}}
+
+/* now strip */
+.now{background:var(--bg2);color:var(--mute);border-block:1px solid var(--line)}
+.now .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding-block:14px}
+.now b{font:700 15px var(--f);color:var(--ink);display:flex;align-items:center;gap:10px}
+.now b::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--red);animation:ping 2.4s ease-out infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,75,54,.55)}70%,100%{box-shadow:0 0 0 9px rgba(255,75,54,0)}}
+.now .shim{--a:var(--mute);--b:var(--ink)}
+.now .upd{margin-left:auto;font:500 13px var(--m);color:var(--dim)}
+
+/* about */
+.about .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,80px)}
+.adeco{position:relative;height:clamp(230px,24vw,300px);max-width:340px;margin-top:36px}
+.adeco i{position:absolute;transition:transform .7s var(--out)}
+.a1{width:60%;aspect-ratio:1;border-radius:50%;background:var(--red);left:0;top:0}
+.a2{width:44%;aspect-ratio:1;background:var(--blue);right:6%;bottom:0}
+.a3{width:34%;aspect-ratio:1;background:var(--ink);clip-path:polygon(50% 0,100% 100%,0 100%);left:30%;bottom:4%}
+.adeco:hover .a1{transform:translate(14px,10px)}
+.adeco:hover .a2{transform:rotate(45deg)}
+.adeco:hover .a3{transform:translateY(-18px) rotate(-20deg)}
+.about p{max-width:36em;color:var(--mute)}
+.about .big{font-size:clamp(20px,1.9vw,24px);line-height:1.45;color:var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px;margin:30px 0 6px;padding:0;max-width:44em}
+.facts div{padding:14px 0;border-top:1px solid var(--line)}
+.facts dt{font-size:14px;color:var(--dim)}
+.facts dd{margin:2px 0 0;font-weight:600}
+.facts a{text-underline-offset:3px}
+@media(max-width:880px){.about .wrap{grid-template-columns:minmax(0,1fr)}.adeco{display:none}}
+@media(max-width:600px){.facts{grid-template-columns:minmax(0,1fr)}}
+
+/* skills */
+.skills{background:var(--bband);--bgx:var(--bband)}
+.skills .sub{color:#aeb6c9}
+.sx{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:clamp(24px,4vw,48px);margin-top:40px;align-items:start}
+.sx-tabs{display:flex;flex-direction:column;gap:2px;border-left:1px solid rgba(255,255,255,.14)}
+.sx-tabs button{display:flex;align-items:center;gap:12px;min-height:48px;padding:8px 14px;margin-left:-1px;border:0;border-left:2px solid transparent;background:none;color:#aeb6c9;font-weight:600;text-align:left;transition:color .2s,border-color .2s,background-color .2s}
+.sx-tabs button:hover{color:#fff}
+.sx-tabs button[aria-selected=true]{color:#fff;border-left-color:var(--red);background:rgba(255,255,255,.05)}
+.sx-tabs b{margin-left:auto;padding-left:10px;font:500 13px var(--m);color:#8c95ad}
+.sx-tabs .mk{width:16px;height:16px}
+.sx-tabs span{white-space:nowrap}
+.sx-p{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:start}
+.sx-g{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:10px}
+.sx-g li{animation:fup .45s var(--out) both;animation-delay:calc(var(--i)*35ms)}
+.sx-i{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:10px 16px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03);color:#eef1f8;font-weight:600;line-height:1.3;text-align:left;transition:background-color .25s,border-color .25s,color .25s,transform .3s var(--spring)}
+.sx-i:hover{border-color:rgba(255,255,255,.42);transform:translateY(-2px)}
+.sx-i[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#0c1530}
+.sx-i .mk{width:14px;height:14px}
+.sx-d{position:relative;overflow:hidden;min-height:300px;padding:clamp(20px,3vw,32px);border:1px solid rgba(255,255,255,.16);background:rgba(4,8,22,.55)}
+.sx-d.in>:not(.big){animation:fup .45s var(--out) both}
+.sx-d.in>:nth-child(4){animation-delay:.05s}.sx-d.in>:nth-child(n+5){animation-delay:.1s}
+.sx-d .mk.big{position:absolute;right:-30px;top:-30px;width:150px;height:150px;opacity:.95;transform:rotate(var(--rot,0deg));transition:transform .6s var(--spring)}
+.sx-c{display:flex;align-items:center;gap:8px;font-size:14px;color:#aeb6c9}
+.sx-c .mk{width:12px;height:12px}
+.sx-d h3{font-size:clamp(26px,2.6vw,34px);margin:12px 0 14px;max-width:calc(100% - 110px)}
+.sx-d p{color:#c9cfdd;margin:0 0 .8em;max-width:34em}
+.sx-d .on{font-size:14px;color:#8c95ad;margin:20px 0 2px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12)}
+.sx-d .more{margin-top:8px}
+.mk{display:block;width:22px;height:22px;flex:none;background:var(--c)}
+.m-circ{border-radius:50%}
+.m-tri{clip-path:polygon(50% 0,100% 100%,0 100%)}
+.m-all{background:conic-gradient(var(--blue) 0 25%,var(--yel) 0 50%,var(--red) 0 75%,var(--ink) 0)}
+@media(max-width:1024px){.sx{grid-template-columns:minmax(0,1fr)}.sx-tabs{flex-direction:row;overflow-x:auto;border-left:0;border-bottom:1px solid rgba(255,255,255,.14);scrollbar-width:none}.sx-tabs button{flex:none;margin:0 0 -1px;border-left:0;border-bottom:2px solid transparent}.sx-tabs button[aria-selected=true]{border-bottom-color:var(--red);background:none}}
+@media(max-width:700px){.sx-p{grid-template-columns:minmax(0,1fr)}.sx-g{grid-template-columns:repeat(2,minmax(0,1fr))}.sx-i{min-height:54px;padding:10px 12px;font-size:15px}.sx-d{min-height:0}.sx-d .mk.big{width:110px;height:110px}.sx-d h3{max-width:calc(100% - 80px)}}
+
+/* projects */
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 32px;margin-bottom:36px}
+.plist{border-top:1px solid var(--line)}
+.prow{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px 48px;align-items:center;padding:clamp(28px,4vw,44px) 0;text-decoration:none}
+.prow.gh{grid-template-columns:minmax(0,1fr)}
+.prow.gh:hover h3{text-decoration:underline}
+.prow h3{font-size:clamp(26px,3vw,38px)}
+.prow p{color:var(--mute);margin:12px 0 10px;max-width:34em}
+.meta{font:500 13px var(--m);color:var(--dim)}
+.pvis{position:relative;justify-self:end;width:100%;max-width:420px;height:210px}
+.lockart::before{content:'';position:absolute;width:150px;height:150px;border-radius:50%;background:var(--blue);right:4%;top:0}
+.lockart i{position:absolute;left:50%}
+.lockart .k1{width:110px;height:120px;margin-left:-55px;top:8px;border:22px solid var(--ink);border-bottom:0;border-radius:60px 60px 0 0;transition:transform .5s var(--spring)}
+.lockart .k2{width:170px;height:120px;margin-left:-85px;bottom:0;background:var(--red)}
+.lockart .k3{width:28px;height:28px;margin-left:-14px;bottom:58px;border-radius:50%;background:var(--bg)}
+.lockart .k4{width:24px;height:34px;margin-left:-12px;bottom:28px;background:var(--bg);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.lockart{--u:var(--us,0)}
+.lockart .k1{transform:translateY(calc(var(--u)*-24px))}
+.prow:hover .lockart{--u:1}
+.cstack{--fan:140px;--f:var(--fs,0);cursor:pointer}
+.prow:hover .cstack,.cstack.open{--f:1}
+.cs{position:absolute;left:50%;top:50%;width:160px;height:118px;margin:-59px 0 0 -80px;border:1px solid var(--line2);background:var(--card);overflow:hidden;box-shadow:6px 6px 0 -1px var(--bgx),6px 6px 0 0 var(--line2);transition:transform .55s var(--spring)}
+.cs i{position:absolute}
+.cs b{position:absolute;left:0;right:0;bottom:0;padding:5px 10px;background:var(--card2);color:var(--ink);border-top:1px solid var(--line2);font:500 13px var(--m)}
+.cs:nth-child(1){transform:translate(calc(-12px + (12px - var(--fan))*var(--f)),calc(10px - 10px*var(--f))) rotate(calc(-7deg - 2deg*var(--f)))}
+.cs:nth-child(2){transform:translate(calc(-4px + 4px*var(--f)),calc(4px - 18px*var(--f))) rotate(calc(-2deg + 2deg*var(--f)));transition-delay:.03s}
+.cs:nth-child(3){transform:translate(calc(var(--fan)*var(--f)),0) rotate(calc(3deg + 6deg*var(--f)));transition-delay:.06s}
+@media(max-width:760px){.prow{grid-template-columns:minmax(0,1fr)}.pvis{justify-self:center}}
+@media(max-width:480px){.cstack{--fan:84px}.cs{width:140px;height:104px;margin:-52px 0 0 -70px}}
+/* case studies */
+.proj{border-bottom:1px solid var(--line)}
+.pact{display:flex;flex-wrap:wrap;align-items:center;gap:0 30px}
+.pact .more{margin-top:12px}
+.cbtn .ar svg{rotate:90deg}
+.cbtn[aria-expanded=true] .ar svg{rotate:-90deg}
+.case{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--out)}
+.case.open{grid-template-rows:1fr}
+.case-in{overflow:hidden;min-height:0}
+.cg2{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:32px 56px;padding:6px 0 clamp(36px,4.5vw,56px);opacity:0;translate:0 18px;transition:opacity .45s,translate .6s var(--out)}
+.case.open .cg2{opacity:1;translate:none;transition-delay:.12s}
+.case h4{font:700 20px/1.2 var(--d);margin:0 0 12px}
+.case h4:not(:first-child){margin-top:30px}
+.case p{color:var(--mute);max-width:36em}
+.dec{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:14px;max-width:36em}
+.dec li{position:relative;padding-left:24px;color:var(--mute)}
+.dec li::before{content:'';position:absolute;left:0;top:.48em;width:10px;height:11px;background:var(--red);clip-path:polygon(0 0,100% 50%,0 100%)}
+.dec b{color:var(--ink)}
+.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{padding:6px 11px;border:1px solid var(--line2);background:var(--card);font:500 13px/1.3 var(--m);color:var(--ink)}
+.dia{margin:0 0 22px;border:1px solid var(--line);background:var(--bg2)}
+.dia .scroll{padding:16px 16px 8px;overscroll-behavior-x:contain}
+.dia .scroll:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.dia svg{display:block;width:100%;min-width:560px;height:auto;color:var(--ink);font:500 13px var(--f)}
+.dia text{fill:currentColor}
+.dia .mono{font-family:var(--m);font-size:12.5px}
+.dia .lbl{fill:var(--dim);font-size:11.5px}
+.dia .lbl.acc{fill:var(--red)}
+.dia .w{fill:#fff}
+.dia .bx,.dia .suf{fill:var(--card2);stroke:var(--line2)}
+.dia .bx.r{stroke:var(--red)}
+.dia .bx.b{stroke:var(--blue)}
+.dia .ar2.blu{stroke:var(--blue)}
+.dia .lbl.blu{fill:var(--blue)}
+.dia .ahb{fill:var(--blue)}
+.dia .pre{fill:var(--red);stroke:var(--red)}
+.dia .bd{fill:none;stroke:var(--line2);stroke-dasharray:5 5}
+.dia .ar2{fill:none;stroke:var(--mute);stroke-width:1.5}
+.dia .ar2.acc{stroke:var(--red)}
+.dia .dsh{stroke-dasharray:4 4}
+.dia .ahf{fill:var(--mute)}
+.dia .ahr{fill:var(--red)}
+.dia figcaption{padding:11px 16px 13px;border-top:1px solid var(--line);font-size:14px;line-height:1.45;color:var(--dim)}
+.dia .dh{display:none}
+.dia.ov .dh{display:block;margin-top:4px;color:var(--mute)}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.shot{display:block;margin:0;padding:0;border:1px solid var(--line2);background:var(--card);text-align:left;cursor:zoom-in;transition:transform .35s var(--out),border-color .25s}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;background:var(--card2)}
+.shot span{display:block;padding:8px 10px 10px;font-size:13px;line-height:1.35;color:var(--mute)}
+.shot:hover{transform:translateY(-3px);border-color:var(--ink)}
+.shot:hover span{color:var(--ink)}
+@media(max-width:760px){.cg2{grid-template-columns:minmax(0,1fr)}
+  .shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding-bottom:6px}
+  .shot{flex:0 0 min(78%,300px);scroll-snap-align:start}}
+
+/* project status tags and artwork */
+.prow .kick{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.tg{display:inline-flex;align-items:center;gap:7px;padding:3px 9px;border:1px solid var(--line2);font:500 12.5px/1.4 var(--m);color:var(--mute)}
+.tg.on::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--yel);animation:stp 2.4s ease-in-out infinite}
+@keyframes stp{50%{box-shadow:0 0 0 4px rgba(255,194,26,.2)}}
+.part{display:block;width:100%;height:100%;overflow:visible;--u:var(--us,0)}
+.prow:hover .part{--u:1}
+.part .b{fill:var(--blue)}.part .r{fill:var(--red)}.part .y{fill:var(--yel)}.part .k{fill:var(--ink)}.part .l{fill:var(--line2)}
+.part .c{fill:var(--card2);stroke:var(--line2);stroke-width:2}
+.part .s{fill:none;stroke:var(--ink);stroke-width:14}
+.a-pv .lens{transform:translate(calc((1 - var(--u))*56px),calc((1 - var(--u))*-58px));transition:transform .6s var(--spring)}
+.a-pv .hot{opacity:calc(.4 + var(--u)*.6);transition:opacity .4s}
+.a-st .s2{fill:none;stroke:var(--ink);stroke-width:3}
+.a-st .tk{fill:none;stroke:var(--blue);stroke-width:4;stroke-dasharray:26;stroke-dashoffset:calc((1 - var(--u))*26px);transition:stroke-dashoffset .45s var(--out)}
+.a-st .t2{transition-delay:.12s}.a-st .t3{transition-delay:.24s}
+.a-st .sh{transform:translateY(calc(var(--u)*-8px));transition:transform .5s var(--spring)}
+.a-st .ok{fill:none;stroke:var(--bg);stroke-width:12}
+.a-cc .s3{fill:none;stroke:var(--ink);stroke-width:5}
+.a-cc .merc{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(calc(.35 + var(--u)*.65));transition:transform .6s var(--spring)}
+.a-cc .w{fill:none;stroke:var(--yel);stroke-width:6;transition:opacity .3s}
+.a-cc .w1{opacity:clamp(.15,calc(var(--u)*3),1)}.a-cc .w2{opacity:clamp(.15,calc(var(--u)*3 - 1),1)}.a-cc .w3{opacity:clamp(.15,calc(var(--u)*3 - 2),1)}
+.a-sf .ph{stroke:var(--ink);stroke-width:5}
+.a-sf .up{transform:translateY(calc(var(--u)*-10px));transition:transform .5s var(--spring)}
+.a-sf .exp{transform-box:fill-box;transform-origin:0 50%;transform:scaleX(calc(.3 + var(--u)*.7));transition:transform .6s var(--out)}
+.a-fa .s{stroke-width:12}
+.a-fa .scan{transform:translateY(calc(var(--u)*128px));transition:transform .8s var(--out)}
+.dia .dv{stroke:var(--line2)}
+.dia .bx.nx{fill:none;stroke:var(--mute);stroke-dasharray:5 4}
+/* case-study charts */
+.chart{position:relative}
+.hb,.fc{padding:16px 18px 12px}
+.ch{margin:0 0 10px;font:500 13px var(--m);color:var(--dim)}
+.hb-r,.hb-ax{display:grid;grid-template-columns:minmax(0,11.5rem) minmax(0,1fr) 3.2rem;align-items:center;gap:0 12px}
+.hb-r{padding:5px 0}
+.hb-l{display:flex;flex-direction:column;min-width:0;line-height:1.3}
+.hb-l b{font:600 13px var(--m);color:var(--ink)}
+.hb-l small{overflow:hidden;font-size:12.5px;color:var(--dim);white-space:nowrap;text-overflow:ellipsis}
+.hb-t{display:flex;align-items:center;height:28px;border-right:1px solid var(--line);background:linear-gradient(90deg,var(--line) 1px,transparent 0) 0 0/25% 100%}
+.hb-t i{display:block;width:var(--w);height:14px;border-radius:0 4px 4px 0;background:var(--blue);transition:filter .2s}
+.hb-v{font:500 13px var(--m);color:var(--ink);text-align:right}
+.hb-ax{margin-top:4px;font:500 11.5px var(--m);color:var(--dim)}
+.hb-ax div{position:relative;height:16px}
+.hb-ax div span{position:absolute;top:0;translate:-50% 0}
+.hb-ax div span:first-child{translate:none}
+.hb-ax div span:last-child{translate:-100% 0}
+.fc-p{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 10px;margin-bottom:30px}
+.fc-y{position:relative;width:2.2em;height:190px;font:500 11.5px var(--m);color:var(--dim)}
+.fc-y span{position:absolute;right:0;translate:0 50%}
+.fc-g{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:0 6px;height:190px;background:linear-gradient(0deg,var(--line) 1px,transparent 0) 0 100%/100% 50%;box-shadow:inset 0 1px var(--line)}
+.fc-c{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.fc-c i{display:block;width:min(28px,80%);height:var(--h);border-radius:4px 4px 0 0;background:var(--blue);transition:filter .2s}
+.fc-c.x i{background:var(--red)}
+.fc-c b{margin-bottom:5px;font:600 12px/1.15 var(--m);color:var(--ink);text-align:center}
+.fc-c>span:not(.sr){position:absolute;top:100%;margin-top:7px;font:500 11.5px var(--m);color:var(--dim);white-space:nowrap}
+.fc-c u{text-decoration:none}
+.fc-k{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0;padding:0;list-style:none;font-size:13.5px;color:var(--mute)}
+.fc-k li{display:flex;align-items:center;gap:8px}
+.fc-k i{width:12px;height:12px;border-radius:2px;background:var(--blue)}
+.fc-k i.no{background:var(--red)}
+[data-tip]{outline-offset:2px}
+[data-tip]:focus-visible{outline:2px solid var(--blue)}
+.hb-r:hover .hb-t i,.hb-r.on .hb-t i,.fc-c:hover i,.fc-c.on i{filter:brightness(1.22)}
+.ctip{position:absolute;z-index:3;max-width:260px;padding:8px 11px;border:1px solid var(--line2);background:var(--card2);color:var(--mute);font:500 13px/1.45 var(--f);pointer-events:none;box-shadow:0 10px 26px rgba(0,0,0,.45)}
+.ctip b{color:var(--ink);font-weight:600}
+.ctip[hidden]{display:none}
+@media(max-width:480px){.fc-c u{display:none}.fc-g{gap:0 4px}.hb-ax div span:nth-child(even),.fc-c b span{display:none}.hb-r,.hb-ax{grid-template-columns:minmax(0,8.6rem) minmax(0,1fr) 2.8rem;gap:0 8px}}
+
+/* image viewer */
+#lb{width:min(1180px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);margin:auto;padding:0;border:1px solid var(--line2);background:var(--bg2);color:var(--ink);overflow:hidden}
+#lb::backdrop{background:rgba(4,5,7,.84)}
+#lb[open]{animation:lbin .34s var(--out)}
+@keyframes lbin{from{opacity:0;transform:translateY(16px) scale(.985)}}
+.lb-in{display:flex;flex-direction:column;max-height:calc(100dvh - 26px)}
+.lb-fig{display:flex;flex-direction:column;min-height:0;margin:0;touch-action:pan-y pinch-zoom}
+#lbi{display:block;width:100%;height:auto;max-height:calc(100dvh - 150px);object-fit:contain;background:var(--night)}
+#lbc{padding:12px 16px 0;font-size:15px;color:var(--mute)}
+.lb-bar{display:flex;align-items:center;gap:8px;padding:10px 12px 12px 16px}
+.lb-n{margin-right:auto;font:500 13px var(--m);color:var(--dim)}
+.lb-b{width:44px;height:44px;display:grid;place-items:center;padding:0;border:1px solid var(--line2);background:var(--card);transition:background .2s,color .2s}
+.lb-b:hover{background:var(--ink);color:var(--bg)}
+.lb-b svg{width:20px;height:20px}
+/* education + certifications */
+.edu{background:var(--bg2);--bgx:var(--bg2);border-block:1px solid var(--line)}
+.tl{position:relative;list-style:none;margin:0;padding:0 0 0 44px;max-width:860px}
+.tl::before,.tl::after{content:'';position:absolute;left:8px;top:10px;bottom:10px;width:2px;background:var(--line2)}
+.tl::after{background:linear-gradient(var(--red),var(--blue));transform-origin:top;scale:1 var(--tp,1)}
+.tl-i{position:relative;padding-bottom:44px}
+.tl-i:last-child{padding-bottom:0}
+.tl-i::before{content:'';position:absolute;left:-44px;top:6px;width:18px;height:18px;background:var(--bg2);border:2px solid var(--line2);rotate:45deg;transition:background-color .4s,border-color .4s}
+.tl-i.on::before{background:var(--red);border-color:var(--red)}
+.tl-d{margin:0 0 8px;font:500 14px var(--m);color:var(--dim)}
+.tl-i h3{font-size:clamp(22px,2.4vw,30px)}
+.tl-o{margin:8px 0 0;color:var(--mute)}
+.tl-i .dec{margin:16px 0 0}
+.certs{margin-top:20px}
+.certs:first-child{margin-top:0}
+.certs:first-child .cgal{margin-top:0}
+.cgal{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.cert{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);transition:border-color .25s,transform .35s var(--out)}
+.cert:hover{border-color:var(--line2);transform:translateY(-3px)}
+.cert-im{display:block;width:100%;padding:0;border:0;border-bottom:1px solid var(--line);background:var(--card2);aspect-ratio:4/3;overflow:hidden;cursor:zoom-in}
+.cert-im img{display:block;width:100%;height:100%;object-fit:cover;transition:scale .5s var(--out)}
+.cert-im:hover img{scale:1.04}
+.cert-ph{display:grid;place-items:center;aspect-ratio:4/3;border-bottom:1px solid var(--line);background:var(--card2);font:800 44px var(--d);color:#6b7079}
+.cert-b{display:flex;flex:1;flex-direction:column;align-items:flex-start;gap:4px;padding:16px 18px 18px}
+.cert h4{margin:0;font:700 17px/1.35 var(--f)}
+.cert p{margin:0;font-size:14px;color:var(--dim)}
+.cert-v{margin-top:auto;padding-top:12px}
+@media(max-width:760px){.cgal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding-bottom:6px}.cert{flex:0 0 min(80%,300px);scroll-snap-align:start}.tl{padding-left:36px}.tl-i::before{left:-36px}}
+/* command palette */
+.kbtn{flex:none;display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-left:10px;padding:0 10px 0 13px;border:1px solid var(--line2);background:var(--card);color:var(--mute);font:500 14px var(--f);transition:border-color .2s,color .2s}
+.kbtn:hover{border-color:var(--ink);color:var(--ink)}
+.kbtn>svg{width:17px;height:17px;flex:none}
+.kbtn kbd,.pal kbd{padding:2px 6px;border:1px solid var(--line2);background:var(--bg);font:500 12px/1.4 var(--m);color:var(--dim)}
+@media(max-width:1180px){.kbtn .kl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+@media(max-width:900px){.kbtn{width:44px;padding:0;justify-content:center}.kbtn kbd{display:none}}
+h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus,h3[tabindex="-1"]:focus{outline:none}
+.pal{width:min(660px,calc(100vw - 24px));max-width:none;max-height:min(580px,calc(100dvh - 24px));margin:min(12vh,96px) auto auto;padding:0;border:1px solid var(--line2);background:var(--card);color:var(--ink);overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.pal::backdrop{background:rgba(4,5,7,.72)}
+.pal[open]{animation:palin .24s var(--out)}
+@keyframes palin{from{opacity:0;transform:translateY(-10px) scale(.985)}}
+.pal-in{display:flex;flex-direction:column;max-height:inherit}
+.pal-s{display:flex;align-items:center;gap:12px;padding:0 10px 0 18px;border-bottom:1px solid var(--line)}
+.pal-s>svg{width:20px;height:20px;flex:none;color:var(--dim)}
+#palq{flex:1;min-width:0;height:60px;padding:0;border:0;background:none;color:var(--ink);font:500 18px var(--f);outline:none}
+#palq::placeholder{color:var(--dim)}
+#palx{flex:none;min-height:44px;padding:0 8px;border:0;background:none;display:grid;place-items:center}
+#palx:hover kbd{color:var(--ink);border-color:var(--ink)}
+.pal-l{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:4px 0 10px}
+.pal-g{padding:12px 18px 6px;font:600 12px var(--f);letter-spacing:.03em;color:var(--dim)}
+.pal-o{position:relative;display:flex;align-items:center;gap:12px;min-height:44px;margin:0 8px;padding:8px 12px;color:var(--mute);cursor:pointer}
+.pal-o>svg{width:16px;height:16px;flex:none}
+.pal-o[aria-selected=true]{background:var(--card2);color:var(--ink)}
+.pal-o[aria-selected=true]::before{content:'';position:absolute;left:0;top:8px;bottom:8px;width:2px;background:var(--red)}
+.pal-t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pal-t mark{background:none;color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
+.pal-h{flex:none;max-width:40%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;color:var(--dim)}
+.pal-x{display:flex;color:var(--dim)}
+.pal-x svg{width:14px;height:14px}
+.pal-e{margin:0;padding:22px 18px;color:var(--mute)}
+.pal-f{display:flex;flex-wrap:wrap;gap:6px 18px;padding:10px 18px;border-top:1px solid var(--line);font-size:12px;color:var(--dim)}
+.pal-f kbd{margin-right:4px}
+@media(pointer:coarse){.pal-f{display:none}}
+@media(max-width:560px){.pal{margin-top:12px}}
+/* GitHub */
+.ghs{background:var(--night);--bgx:var(--night);--h1:#2d3c6b;--h2:#3b5298;--h3:#4b6ccd;--h4:#5b84ff}
+.gh-card{background:var(--card);border:1px solid var(--line);padding:clamp(18px,2.4vw,28px)}
+.gh-card h3,.gh-rh h3{font:700 20px/1.2 var(--d)}
+.gh-top{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:16px;align-items:start}
+.gh-prof{display:grid;gap:24px}
+.gh-id{display:flex;align-items:center;gap:16px}
+.gh-av{width:64px;height:64px;flex:none;display:grid;place-items:center;overflow:hidden;background:var(--card2);border:1px solid var(--line2);color:var(--ink)}
+.gh-av img{display:block;width:100%;height:100%;object-fit:cover}
+.gh-av svg{width:30px;height:30px}
+.gh-id h3{font-size:clamp(22px,2.2vw,28px);overflow-wrap:anywhere}
+.gh-id p{margin:6px 0 0;font-size:15px;color:var(--dim)}
+.gh-st{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.gh-st div{padding:14px 16px;background:var(--card)}
+.gh-st span{display:block;font-size:13px;color:var(--dim)}
+.gh-st b{display:block;margin-top:4px;font:700 clamp(20px,2.2vw,26px)/1.15 var(--f);letter-spacing:-.01em}
+.gh-dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 18px;margin:0;font-size:15px}
+.gh-dl dt{color:var(--dim)}
+.gh-dl dd{margin:0;color:var(--mute);overflow-wrap:anywhere}
+.gh-dl dd b{color:var(--ink);font-weight:600}
+.gh-dl .lgl{margin:0}
+.gh-sum{margin:6px 0 18px;font-size:15px;color:var(--mute)}
+.hm{position:relative}
+.hm-g{display:grid;grid-template-columns:30px repeat(var(--w),minmax(0,1fr));gap:4px;max-width:calc(30px + var(--w)*36px);outline-offset:8px}
+.hm-m{grid-row:1;align-self:end;padding-bottom:2px;font-size:12px;line-height:1;color:var(--dim);white-space:nowrap}
+.hm-d{grid-column:1;align-self:center;font-size:11px;line-height:1;color:var(--dim)}
+.hm-c{aspect-ratio:1;border-radius:3px;background:var(--trk)}
+.hm-c[data-l="1"]{background:var(--h1)}
+.hm-c[data-l="2"]{background:var(--h2)}
+.hm-c[data-l="3"]{background:var(--h3)}
+.hm-c[data-l="4"]{background:var(--h4)}
+.hm-c.x{background:none;box-shadow:inset 0 0 0 1px var(--line)}
+.hm-c.on{outline:2px solid var(--ink);outline-offset:1px}
+.hm-tip{position:absolute;z-index:3;left:0;top:0;translate:-50% calc(-100% - 10px);padding:7px 11px;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.3;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s}
+.hm-tip.on{opacity:1}
+.hm-k{display:flex;align-items:center;gap:5px;margin-top:14px;font-size:12px;color:var(--dim)}
+.hm-k i{width:12px;height:12px;border-radius:2px;background:var(--trk)}
+.hm-k span:first-child{margin-right:3px}.hm-k span:last-child{margin-left:3px}
+.gh-feed{list-style:none;margin:22px 0 0;padding:0;border-top:1px solid var(--line)}
+.gh-feed li{display:flex;justify-content:space-between;align-items:baseline;gap:6px 16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--mute)}
+.gh-feed li>span{min-width:0;overflow-wrap:anywhere}
+.gh-feed a{color:var(--ink);text-underline-offset:3px;text-decoration-color:var(--line2)}
+.gh-feed a:hover{text-decoration-color:currentColor}
+.gh-feed time{flex:none;font-size:13px;color:var(--dim)}
+.gh-rh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin:44px 0 16px}
+.gh-rh h3 span{margin-left:8px;font:500 15px var(--f);color:var(--dim)}
+.gh-f{display:flex;flex-wrap:wrap;gap:8px}
+.gh-f button{min-height:44px;padding:0 15px;border:1px solid var(--line2);background:none;color:var(--mute);font:500 14px var(--f);transition:background .2s,color .2s,border-color .2s}
+.gh-f button:hover{border-color:var(--ink);color:var(--ink)}
+.gh-f button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.gh-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.rp{display:flex;flex-direction:column;gap:12px;padding:20px 22px 12px;background:var(--card);border:1px solid var(--line);transition:border-color .25s}
+.rp:hover{border-color:var(--line2)}
+.rp.in{animation:rpin .5s var(--out) both;animation-delay:calc(var(--i,0)*50ms)}
+@keyframes rpin{from{opacity:0;translate:0 14px}}
+.rp h4{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0;font:600 17px/1.35 var(--m)}
+.rp h4 a{text-decoration:none;overflow-wrap:anywhere}
+.rp h4 a:hover{text-decoration:underline;text-underline-offset:4px}
+.rp h4 small{padding:2px 8px;border:1px solid var(--line2);font:500 12px var(--f);color:var(--dim)}
+.rp-d{margin:0;font-size:15px;color:var(--mute);overflow-wrap:anywhere}
+.rp-tp{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.rp-tp li{padding:3px 9px;border:1px solid var(--line2);font:500 12px var(--m);color:var(--mute)}
+.rp-m{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;font-size:13px;color:var(--dim)}
+.lg{display:inline-flex;align-items:center;gap:7px;color:var(--mute)}
+.lg i,.lgl i{width:10px;height:10px;flex:none;border-radius:50%;background:var(--c)}
+.rp-b{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:none;color:var(--ink);font:700 14px var(--f)}
+.rp-b svg{width:16px;height:16px;transition:rotate .3s var(--out)}
+.rp-b[aria-expanded=true] svg{rotate:180deg}
+.rp-x{display:grid;gap:16px;padding:16px 0 8px;border-top:1px solid var(--line)}
+.rp-x[hidden]{display:none}
+.rp-x:not([hidden]){animation:rpin .35s var(--out) both}
+.rp-x h5{margin:0 0 6px;font:600 13px var(--f);color:var(--dim)}
+.lb8{display:flex;gap:2px;height:8px}
+.lb8 i{min-width:2px;background:var(--c)}
+.lb8 i:first-child{border-radius:4px 0 0 4px}
+.lb8 i:last-child{border-radius:0 4px 4px 0}
+.lb8 i:only-child{border-radius:4px}
+.lgl{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--mute)}
+.lgl li{display:inline-flex;align-items:center;gap:7px}
+.lgl b{color:var(--ink);font-weight:600}
+.rp-rd{margin:0;font-size:14px;line-height:1.6;color:var(--mute);overflow-wrap:anywhere}
+.rp-k{display:flex;flex-wrap:wrap;gap:10px}
+.gbtn{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 16px;border:1px solid var(--line2);background:var(--card2);color:var(--ink);font:700 14px var(--f);text-decoration:none;transition:background .2s,color .2s,border-color .2s}
+.gbtn:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.gbtn svg{width:16px;height:16px}
+.gh-more{margin-top:16px}
+.gh-note{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;margin-bottom:16px;padding:10px 12px 10px 16px;border:1px solid var(--line2);background:var(--card);font-size:14px;color:var(--mute)}
+.gh-off{display:flex;flex-wrap:wrap;align-items:center;gap:18px 24px}
+.gh-off>div:nth-child(2){flex:1 1 280px}
+.gh-off p{margin:6px 0 0;color:var(--mute)}
+.gh-btns{display:flex;flex-wrap:wrap;gap:10px}
+.gh-sk{display:grid;gap:4px}
+#ghx{transition:opacity .3s}
+#ghx.dim{opacity:.55}
+@media(max-width:900px){.gh-top,.gh-list{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.gh-st div{padding:12px}.hm-g{grid-template-columns:24px repeat(var(--w),minmax(0,1fr));gap:3px}.rp{padding:18px 16px 10px}.gh-feed li{flex-direction:column;gap:2px}}
+
+/* password lab */
+.lab{background:var(--bg2);--bgx:var(--bg2);border-block:1px solid var(--line)}
+.lab .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,72px);align-items:start}
+.priv{font-size:15px;color:var(--mute);margin-top:24px;padding-top:16px;border-top:1px solid var(--line);max-width:34em}
+.tool{position:relative;background:var(--card);color:var(--ink);border:1px solid var(--line2);box-shadow:12px 12px 0 -1px var(--bgx),12px 12px 0 0 var(--line2);padding:clamp(18px,3vw,28px)}
+.trow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.trow label{font-weight:600}
+.field{display:flex;align-items:center;border:1px solid var(--line2);background:var(--bg);transition:border-color .2s,box-shadow .2s}
+.field:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(91,132,255,.22)}
+.field.err{border-color:var(--red)}
+.field input{flex:1;min-height:52px;padding:0 14px;border:0;outline:0;background:transparent;color:inherit;font:17px var(--m)}
+.field input::placeholder{color:var(--dim)}
+.ib{width:44px;height:44px;flex:none;border:0;background:transparent;color:var(--dim);display:grid;place-items:center}
+.ib:hover{color:var(--ink)}
+.ib svg{grid-area:1/1;width:20px;height:20px;transition:transform .4s var(--spring),opacity .2s}
+.eye .b{transform:rotate(-90deg) scale(.3);opacity:0}
+.eye[aria-pressed=true] .a{transform:rotate(90deg) scale(.3);opacity:0}
+.eye[aria-pressed=true] .b{transform:none;opacity:1}
+.clr{opacity:0;transform:scale(.5);pointer-events:none;transition:opacity .2s,transform .3s var(--spring)}
+.field.has .clr{opacity:1;transform:none;pointer-events:auto}
+.ghost{position:fixed;z-index:70;display:flex;align-items:center;white-space:pre;pointer-events:none}
+.ghost span{display:inline-block}
+input.dz::placeholder{color:transparent}
+.meter{position:relative;height:12px;margin:16px 0 18px;background:var(--trk);overflow:hidden}
+.fill{position:absolute;inset:0;background:var(--mc,var(--red));transform:scaleX(var(--p,0));transform-origin:left;transition:transform .55s cubic-bezier(.2,.9,.3,1.1),background-color .3s}
+.fill .org{opacity:0;transition:opacity .4s}
+.fill.glow .org{opacity:1}
+.meter::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(20% - 3px),var(--card) calc(20% - 3px) 20%)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:12px}
+.st>span{display:block;font-size:13px;color:var(--dim)}
+.st b{font:800 clamp(18px,2vw,22px)/1.25 var(--d)}
+.st .swap>span{white-space:normal}
+.src{font-size:13px;color:var(--dim);margin:8px 0 0}
+.warn{color:var(--red);font-weight:600;font-size:15px;margin:8px 0 0}
+.warn:empty{display:none}
+.rules{list-style:none;margin:20px 0 0;padding:16px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px 20px}
+.rules li{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--dim);transition:color .3s}
+.cb{width:22px;height:22px;flex:none;border:1.5px solid var(--line2);display:grid;place-items:center;transition:background-color .25s,border-color .25s}
+.cb svg{width:15px;height:15px;fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.cb path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .35s .08s cubic-bezier(.6,0,.2,1)}
+.rules li.on{color:var(--ink)}
+.rules li.on .cb{background:var(--blue);border-color:var(--blue)}
+.rules li.on .cb path{stroke-dashoffset:0}
+.brow{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:22px;padding-top:22px;border-top:1px solid var(--line)}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:50px;min-width:178px;padding:0 20px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:700;transition:transform .15s}
+.cta:active{transform:scale(.97)}
+.cta:disabled{cursor:progress;opacity:.75}
+.res{flex:1 1 220px;display:flex;align-items:center;gap:12px;min-height:50px}
+.res.load{display:block}
+.res b{display:block;line-height:1.3}
+.res .d{display:block;font-size:14px;color:var(--dim)}
+.res.bad b{color:var(--red)}
+.res .idle{color:var(--dim);font-size:15px}
+.dd{position:relative}
+.dd-b,.dd-h{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line2);font-weight:600;white-space:nowrap}
+.dd-b{background:var(--card2)}
+.dd-b svg,.dd-h svg{width:18px;height:18px;transition:transform .35s var(--spring)}
+.dd-p{position:absolute;top:0;right:0;z-index:6;width:max-content;min-width:min(290px,80vw);background:var(--card2);color:var(--ink);border:1px solid var(--line2);box-shadow:0 30px 60px -20px rgba(0,0,0,.8);visibility:hidden;clip-path:inset(0 0 calc(100% - var(--bh,44px)) calc(100% - var(--bw,170px)));transition:clip-path .45s cubic-bezier(.7,0,.2,1),visibility 0s .45s}
+.dd.open .dd-p{visibility:visible;clip-path:inset(0 -40px -60px -40px);transition:clip-path .45s cubic-bezier(.7,0,.2,1)}
+.dd-h{display:flex;width:100%;justify-content:flex-end;background:transparent;border-color:transparent;color:inherit}
+.dd-h svg{transform:rotate(180deg)}
+.dd-i{display:block;width:100%;padding:12px 16px;border:0;border-top:1px solid var(--line2);background:transparent;color:inherit;text-align:left}
+.dd-i:hover,.dd-i:focus-visible{background:rgba(255,255,255,.06);outline:0}
+.dd-i b{display:block;font:600 15px var(--m);overflow-wrap:anywhere}
+.dd-i small{font-size:13px;color:var(--dim)}
+.dd.open .dd-i{animation:fup .35s var(--out) both;animation-delay:calc(.15s + var(--i)*45ms)}
+@media(max-width:880px){.lab .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.tool{box-shadow:6px 6px 0 -1px var(--bgx),6px 6px 0 0 var(--line2)}}
+
+/* terminal */
+.term{background:var(--rband);--bgx:var(--rband)}
+.term .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,72px);align-items:center}
+.term .sub{color:#b9aeac}
+.term code{font:500 14px var(--m);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);padding:1px 7px}
+.qk{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.qk button{min-height:44px;padding:0 14px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.03);color:var(--ink);font:500 14px var(--m);transition:border-color .2s,background-color .2s}
+.qk button:hover{border-color:var(--red);background:rgba(255,75,54,.12)}
+.win{background:#09090b;color:#e6e4de;border:1px solid var(--line2);box-shadow:12px 12px 0 -1px var(--bgx),12px 12px 0 0 rgba(255,75,54,.5);font:14px/1.6 var(--m)}
+.bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid #1f2127}
+.bar i{width:11px;height:11px;border-radius:50%;background:#ff4b36}
+.bar i:nth-child(2){background:#ffc21a}
+.bar i:nth-child(3){background:#5b84ff}
+.bar span{margin-left:8px;color:#8a8f98;font-size:13px}
+#out{height:320px;overflow-y:auto;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;scrollbar-color:#353a45 transparent}
+.ln.c{color:#9db4ff}
+.ln.e{color:#ff7a66}
+.ln.m{color:#8a8f98}
+.pr{display:flex;align-items:center;gap:10px;padding:12px 16px;border-top:1px solid #1f2127;transition:box-shadow .2s}
+.pr:focus-within{box-shadow:inset 0 0 0 2px var(--blue)}
+.pr.err{box-shadow:inset 0 0 0 1px var(--red)}
+.pr label{color:#7da2ff;flex:none}
+#cmd{flex:1;min-height:36px;background:transparent;border:0;outline:0;color:inherit;font:16px var(--m)}
+#cmd::placeholder{color:#5c616b}
+.ln a{color:#9db4ff;text-underline-offset:3px}
+.ln a:hover{color:#fff}
+.ln .k{color:#8a8f98}
+.ln .w{color:#fff;font-weight:600}
+.ln .b{color:#9db4ff}
+.ln .r{color:#ff4b36}
+.ln .y{color:#ffc21a}
+.ln .e{color:#ff7a66}
+.ln.shim{--a:#5c616b;--b:#e6e4de}
+@media(max-width:880px){.term .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.hu{display:none}.win{box-shadow:6px 6px 0 -1px var(--bgx),6px 6px 0 0 rgba(255,75,54,.5)}}
+
+/* scroll story: how the breach check stays private */
+.kx{position:relative;height:330vh;background:var(--bg);border-top:1px solid var(--line)}
+.kx-pin{position:sticky;top:64px;height:calc(100vh - 64px);height:calc(100svh - 64px);display:flex;align-items:center;overflow:hidden;padding-block:16px}
+.kx-cap{display:none}
+.kx-g{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:center;width:100%}
+#kxh{font-size:clamp(30px,3.6vw,46px)}
+.kx-steps{list-style:none;margin:24px 0 0;padding:0}
+.kx-steps button{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:14px;width:100%;padding:12px 0;border:0;border-top:1px solid var(--line);background:none;color:var(--dim);text-align:left;transition:color .3s,border-color .3s}
+.kx-steps button::before{content:attr(data-n);grid-row:1/3;width:40px;height:40px;display:grid;place-items:center;border:1.5px solid currentColor;border-radius:50%;font:700 15px var(--m);transition:background-color .3s,color .3s,border-color .3s}
+.kx-steps b{font:800 18px/1.3 var(--d)}
+.kx-steps span{font-size:15px;line-height:1.45}
+.kx-steps button.on{color:var(--ink);border-top-color:var(--mute)}
+.kx-steps button.on::before{background:var(--red);border-color:var(--red);color:#111}
+.kx-d{border:1px solid var(--line2);background:var(--card);box-shadow:12px 12px 0 -1px var(--bgx),12px 12px 0 0 var(--line2);padding:clamp(16px,2.4vw,28px)}
+.ks{opacity:.3;transition:opacity .45s}
+.ks.on{opacity:1}
+.ks small{display:block;font-size:13px;color:var(--dim);margin-bottom:6px}
+.chip{display:inline-block;padding:6px 14px;background:var(--ink);color:#111;font:600 18px var(--m)}
+.wire{display:block;position:relative;width:2px;height:26px;margin:8px 0 8px 20px;background:var(--trk);overflow:hidden}
+.wire::after{content:'';position:absolute;inset:0;background:var(--ink);transform:scaleY(var(--w,0));transform-origin:top}
+.hash{display:flex;flex-wrap:wrap;font:600 clamp(14px,1.45vw,18px)/1.6 var(--m)}
+.hash span{display:inline-block;width:1ch;text-align:center;color:var(--dim);transition:background-color .35s,color .35s}
+.hash span.r{color:var(--ink);animation:pop .35s cubic-bezier(.2,1.5,.4,1)}
+.kx-d.split .hash span:nth-child(-n+5){background:var(--red);color:#111}
+.kx-d.split .hash span:nth-child(n+6){background:rgba(91,132,255,.18)}
+.lanes{display:flex;flex-wrap:wrap;gap:12px 24px}
+.lane code{display:inline-block;padding:5px 12px;font:600 16px var(--m);transform:translateY(8px);transition:transform .5s var(--spring)}
+.ks.on .lane code{transform:none}
+.l1 code{background:var(--red);color:#111}
+.l2 code{background:var(--blue);color:#111}
+.rows{display:grid;gap:4px;font:500 14px var(--m)}
+.rows div{display:flex;justify-content:space-between;gap:10px;padding:4px 10px;background:var(--trk);color:var(--mute);transform:translateX(14px);transition:transform .5s calc(var(--i)*60ms) var(--spring),background-color .3s,color .3s}
+.ks.on .rows div{transform:none}
+.rows em{font-style:normal;font-weight:700;opacity:0;transition:opacity .3s .4s}
+.ks.on .rows .m{background:var(--blue);color:#111}
+.ks.on .rows .m em{opacity:1}
+@media(max-width:880px){.kx{height:300vh}.kx-g{grid-template-columns:minmax(0,1fr);gap:12px}#kxh{font-size:clamp(24px,6.6vw,32px)}
+  .kx-steps{display:flex;gap:8px;margin-top:12px}.kx-steps button{display:block;width:auto;padding:0;border:0}.kx-steps button::before{width:34px;height:34px;font-size:13px}
+  .kx-steps b,.kx-steps span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .kx-cap{display:block;margin:10px 0 0;min-height:4.6em}.kx-cap b{display:block;font:800 17px/1.3 var(--d)}.kx-cap span{font-size:15px;line-height:1.4;color:var(--mute)}
+  .kx-d{box-shadow:6px 6px 0 -1px var(--bgx),6px 6px 0 0 var(--line2)}.wire{height:12px;margin-block:5px}.rows div:not(.m):nth-child(n+4){display:none}}
+@media(max-width:880px) and (max-height:720px){#kxh{display:none}.kx-steps{margin-top:0}}
+
+/* giant name */
+.giant{overflow:hidden;margin-top:clamp(56px,7vw,96px)}
+.giant+footer{margin-top:28px}
+.giant span{display:block;width:max-content;white-space:nowrap;font:800 var(--gs,96px)/.95 var(--d);letter-spacing:-.02em;color:transparent;-webkit-text-stroke:1.5px rgba(236,235,230,.6)}
+
+/* contact */
+.contact{background:var(--night);--bgx:var(--night)}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:40px}
+.ct{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:32px;min-height:190px;padding:24px;background:var(--card);border:1px solid var(--line2);color:var(--ink);text-decoration:none;transition:transform .25s,border-color .25s}
+.ct:hover{transform:translateY(-6px);border-color:var(--mute)}
+.ct::after{content:'';position:absolute;right:-50px;bottom:-50px;width:160px;height:160px;border-radius:50%;background:var(--c);opacity:.12;transition:transform .5s}
+.ct:hover::after{transform:scale(1.5)}
+.ct .big{width:56px;height:56px;display:grid;place-items:center;background:var(--c);color:var(--t)}
+.ct .big svg{width:28px;height:28px}
+.ct b{display:block;font:800 clamp(24px,2.4vw,30px)/1.1 var(--d)}
+.ct small{display:block;font-size:15px;color:var(--mute);margin-top:6px}
+.go{position:absolute;top:20px;right:20px;width:42px;height:42px;border:1px solid var(--line2);display:grid;place-items:center;transition:transform .3s,border-color .3s}
+.go svg{width:18px;height:18px}
+.ct:hover .go{transform:rotate(45deg);border-color:var(--ink)}
+.ct.cv:hover .go{transform:translateY(3px)}
+.ct{gap:24px}
+.ct-a{display:block;color:inherit;text-decoration:none}
+.ct-a::before{content:'';position:absolute;inset:0;z-index:1}
+.ct-a:focus-visible{outline:0}
+.ct-a:focus-visible::before{outline:2px solid var(--blue);outline-offset:-4px}
+.ct-f{display:flex;align-items:center;gap:8px;margin:0 -12px -14px 0;padding-top:12px;border-top:1px solid var(--line)}
+.ct-u{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 13px var(--m);color:var(--dim)}
+.ct-cp{position:relative;z-index:2;flex:none;width:44px;height:44px;display:grid;place-items:center;border:1px solid transparent;background:transparent;color:var(--mute);transition:color .2s,border-color .2s,background-color .2s}
+.ct-cp:hover{color:var(--ink);border-color:var(--line2);background:var(--card2)}
+.ct-cp svg{grid-area:1/1;width:18px;height:18px;transition:transform .35s var(--spring),opacity .2s}
+.ct-cp.done{color:var(--ink)}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-top:clamp(56px,7vw,96px);padding-top:24px;border-top:1px solid var(--line);font-size:15px;color:var(--dim)}
+footer .logo{color:var(--ink);flex:0 1 auto;font-size:17px}
+footer a{color:var(--ink)}
+.fr{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.like{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px 0 12px;border:1px solid var(--line2);background:transparent;color:var(--ink);font-weight:600;transition:border-color .2s}
+.like:hover{border-color:var(--mute)}
+.hrt{position:relative;width:22px;height:22px;display:grid}
+.hrt svg{grid-area:1/1;width:22px;height:22px;stroke-width:2;stroke-linejoin:round}
+.hrt .o{fill:none;stroke:currentColor;transition:transform .3s}
+.hrt .f{fill:var(--red);stroke:var(--red);transform:scale(0);transition:transform .5s cubic-bezier(.3,1.9,.5,1)}
+.like[aria-pressed=true] .f{transform:scale(1)}
+.like[aria-pressed=true] .o{transform:scale(0)}
+.hrt::before{content:'';position:absolute;inset:-9px;border-radius:50%;border:2px solid var(--red);transform:scale(0);opacity:0}
+.like.burst .hrt::before{animation:ring .6s ease-out}
+@keyframes ring{from{transform:scale(.2);opacity:1}to{transform:scale(1.35);opacity:0}}
+
+/* gooey quick actions */
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:40;width:56px;display:flex;flex-direction:column;align-items:center;pointer-events:none;transition:opacity .3s,translate .4s var(--out)}
+@media(max-width:880px){nav[data-sec=how]~.fab,body:has(input:focus) .fab{opacity:0;translate:0 24px}nav[data-sec=how]~.fab .fb,body:has(input:focus) .fab .fb{pointer-events:none}}
+.fab::before{content:'';position:absolute;inset:0;background:var(--card2);clip-path:inset(calc(100% - 56px) 0 0 0 round 28px);transition:clip-path .38s cubic-bezier(.5,0,.75,0)}
+.fab.open::before{clip-path:inset(0 0 0 0 round 28px);transition:clip-path .6s cubic-bezier(.3,1.35,.45,1)}
+.fm{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0}
+.fm>*{position:relative;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--ink);display:grid;place-items:center;opacity:0;visibility:hidden;transform:translateY(34px) scale(.3);transition:transform .3s cubic-bezier(.5,0,.75,0),opacity .2s,visibility 0s .3s}
+.fab.open .fm>*{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition:transform .55s var(--d) var(--spring),opacity .2s var(--d),visibility 0s}
+.fm>:nth-child(1){--d:.21s}.fm>:nth-child(2){--d:.16s}.fm>:nth-child(3){--d:.11s}.fm>:nth-child(4){--d:.06s}.fm>:nth-child(5){--d:.01s}
+.fm>:hover{background:rgba(255,255,255,.08)}
+.fm svg{grid-area:1/1;width:20px;height:20px;transition:transform .35s var(--spring),opacity .2s}
+.fm>*::after{content:attr(aria-label);position:absolute;right:calc(100% + 14px);top:50%;translate:0 -50%;white-space:nowrap;background:var(--card2);color:var(--ink);border:1px solid var(--line2);font:600 14px var(--f);padding:6px 10px}
+.cp .b{opacity:0;transform:scale(.3) rotate(-45deg)}
+.cp.done .a{opacity:0;transform:scale(.3) rotate(45deg)}
+.cp.done .b{opacity:1;transform:none}
+.fb{position:relative;width:56px;height:56px;border:0;border-radius:50%;background:var(--red);color:#fff;box-shadow:0 12px 30px -10px rgba(0,0,0,.8);display:grid;place-items:center;pointer-events:auto}
+.fb svg{width:24px;height:24px;transition:transform .5s var(--spring)}
+.fab.open .fb svg{transform:rotate(135deg)}
+.fb.squish{animation:squish .55s var(--spring)}
+@keyframes squish{30%{transform:scale(1.16,.84)}60%{transform:scale(.93,1.07)}}
+
+/* toasts */
+#toasts{position:fixed;left:50%;bottom:20px;z-index:60;display:flex;flex-direction:column;align-items:center;width:max-content;max-width:calc(100vw - 32px);transform:translateX(-50%);pointer-events:none}
+.toast{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--out)}
+.toast.on{grid-template-rows:1fr}
+.toast>div{overflow:hidden;padding:0 2px 2px}
+.tb{display:flex;align-items:center;gap:10px;margin-top:8px;padding:11px 18px 11px 12px;background:var(--card2);color:var(--ink);border:1px solid var(--line2);box-shadow:0 16px 40px -16px rgba(0,0,0,.8);font-weight:600;transform:translateY(18px) scale(.9);opacity:0;transition:transform .45s var(--spring),opacity .25s}
+.toast.on .tb{transform:none;opacity:1}
+.toast.off .tb{transform:translateY(8px) scale(.94);opacity:0;transition:transform .3s,opacity .2s}
+.tb .okc{width:22px;height:22px;stroke-width:4;--oc:var(--blue)}
+@media(max-width:600px){#toasts{bottom:88px}}
+
+/* security toolbox */
+.tools{background:var(--bg2);--bgx:var(--bg2);border-top:1px solid var(--line)}
+nav[data-sec=tools]{--nb:var(--bg2)}
+.sniff{flex:0 1 400px;display:grid;gap:8px}
+.sniff label{font-weight:600}
+.sniff .field input{min-height:48px;font-size:15px}
+.tmsg{margin:0;min-height:1.5em;font-size:14.5px;color:var(--dim)}
+.tmsg b{color:var(--ink);font-weight:600}
+.tmsg.bad{color:var(--red)}
+.tmsg.ok{color:var(--ink)}
+.tbx{background:var(--card);border:1px solid var(--line2);box-shadow:12px 12px 0 -1px var(--bgx),12px 12px 0 0 var(--line2)}
+.tbt{display:flex;border-bottom:1px solid var(--line2)}
+.tbt button{flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:0 14px;margin-bottom:-1px;border:0;border-bottom:2px solid transparent;background:none;color:var(--mute);font-weight:600;white-space:nowrap;transition:color .2s,border-color .2s,background-color .2s}
+.tbt button+button{box-shadow:inset 1px 0 var(--line)}
+.tbt button:hover{color:var(--ink)}
+.tbt button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--red);background:var(--card2)}
+.tbt svg{width:18px;height:18px;flex:none;transition:transform .45s var(--spring)}
+.tbt button[aria-selected=true] svg{transform:rotate(-8deg) scale(1.12)}
+.tp{padding:clamp(18px,3vw,32px)}
+.tp:focus-visible{outline-offset:-4px}
+.tp.in>*{animation:fup .4s var(--out) both}
+.tp.in>:nth-child(2){animation-delay:.04s}
+.tp.in>:nth-child(n+3){animation-delay:.08s}
+.tp label,.sg legend{font-weight:600}
+.tp-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;margin-bottom:18px}
+.tp-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;margin-bottom:10px}
+.tp-ft{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;min-width:0;margin:0;padding:0;border:0}
+.seg label{position:relative;display:inline-flex}
+.seg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.seg span{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--line2);background:var(--bg);color:var(--mute);font:500 14px var(--m);white-space:nowrap;transition:color .2s,border-color .2s,background-color .2s}
+.seg label:hover span{color:var(--ink);border-color:var(--mute)}
+.seg input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.seg input:focus-visible+span{outline:2px solid var(--blue);outline-offset:2px}
+.seg.two{gap:0}
+.seg.two label+label span{margin-left:-1px}
+.sg{margin:0;padding:0;border:0;min-width:0}
+.sg legend{padding:0;margin-bottom:8px}
+.ta{display:block;width:100%;min-height:96px;padding:12px 14px;border:1px solid var(--line2);background:var(--bg);color:var(--ink);font:15px/1.55 var(--m);resize:vertical;transition:border-color .2s,box-shadow .2s}
+.ta:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 3px rgba(91,132,255,.22)}
+.ta::placeholder{color:var(--dim)}
+.ta[readonly]{background:var(--card2)}
+.ta.err{border-color:var(--red)}
+.io2{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:end}
+.iob{display:grid;gap:8px}
+.iob .ta{min-height:160px}
+.swp{width:44px;height:44px;margin-bottom:58px;display:grid;place-items:center;border:1px solid var(--line2);background:var(--card2);color:var(--ink);transition:transform .45s var(--spring),border-color .2s}
+.swp:hover{border-color:var(--mute)}
+.swp svg{width:20px;height:20px}
+.swp.flip{transform:rotate(180deg)}
+.tbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line2);background:var(--card2);color:var(--ink);font-weight:600;transition:border-color .2s,transform .15s}
+.tbtn:hover{border-color:var(--mute)}
+.tbtn:active{transform:scale(.97)}
+.tbtn svg{width:17px;height:17px;flex:none}
+.exs,.exl{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.exs>span{margin-right:2px;font-size:14px;color:var(--dim)}
+.tex{min-height:36px;padding:0 12px;border:1px dashed var(--line2);background:none;color:var(--mute);font:500 13px var(--m);transition:color .2s,border-color .2s}
+.tex:hover{color:var(--ink);border-color:var(--mute);border-style:solid}
+.tex b{color:var(--ink);font-weight:600}
+.ib.cpy:disabled,.swp:disabled{opacity:.35;cursor:default}
+.lnkb{display:inline;padding:0;border:0;background:none;color:var(--ink);font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.lnkb:hover{color:#9db4ff}
+.ib.ok{color:var(--blue)}
+/* JWT */
+#jwmsg{margin-top:8px}
+.jw-out:empty{display:none}
+.jw-out{display:grid;gap:14px;margin-top:16px}
+.jw-tok{margin:0;padding:12px 14px;border:1px solid var(--line);background:var(--bg);font:14px/1.6 var(--m);word-break:break-all}
+.jw-tok .h{color:var(--red)}
+.jw-tok .p{color:#8aa6ff}
+.jw-tok .s{color:var(--yel)}
+.jw-tok i{font-style:normal;color:var(--mute)}
+.jw-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.jw-c{min-width:0;border:1px solid var(--line2);background:var(--bg)}
+.jw-c h3{display:flex;align-items:center;gap:9px;margin:0;padding:10px 14px;border-bottom:1px solid var(--line);font:600 14px var(--f);color:var(--mute)}
+.jw-c h3::before{content:'';width:10px;height:10px;background:var(--c)}
+.jw-c pre{margin:0;padding:12px 14px;font:13.5px/1.65 var(--m);white-space:pre-wrap;overflow-wrap:anywhere}
+.jk{color:#9db4ff}.jn{color:var(--yel)}.jc{color:var(--dim)}
+.notes{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.notes li{display:flex;align-items:flex-start;gap:10px;margin:0;padding:10px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px;font-weight:400;line-height:1.5}
+.notes svg{width:18px;height:18px;flex:none;margin-top:2px}
+.notes .bad{border-color:rgba(255,75,54,.5)}
+.notes .bad svg{color:var(--red)}
+.notes .warn svg{color:var(--yel)}
+.notes .ok svg{color:var(--blue)}
+.notes .info svg{color:var(--dim)}
+.jw-v{margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+.jw-v>label{display:block;margin-bottom:8px}
+.jw-vr{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px}
+.jw-vr .field{flex:1 1 240px}
+.jw-vr .tbtn{min-height:54px;min-width:120px}
+/* hashes */
+.drop{position:relative;display:grid;place-items:center;gap:8px;min-height:150px;padding:20px;border:1.5px dashed var(--line2);background:var(--bg);text-align:center;cursor:pointer;transition:border-color .2s,background-color .2s}
+.drop:hover,.drop.over,.drop:focus-within{border-color:var(--blue);background:rgba(91,132,255,.06)}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.drop .dz{display:grid;justify-items:center;gap:8px;font-weight:400}
+.drop svg{width:28px;height:28px;color:var(--mute);transition:transform .45s var(--spring)}
+.drop.over svg{transform:translateY(-5px)}
+.drop small{font-size:13.5px;color:var(--dim);font-weight:400;overflow-wrap:anywhere}
+.drop small b{color:var(--ink);font:600 14px var(--m)}
+.hsl{list-style:none;margin:16px 0 0;padding:0;border:1px solid var(--line2)}
+.hsl li{display:grid;grid-template-columns:84px minmax(0,1fr) 44px;align-items:center;gap:12px;min-height:46px;padding:2px 2px 2px 14px;border-top:1px solid var(--line);transition:background-color .3s}
+.hsl li:first-child{border-top:0}
+.hsa{font:600 13.5px var(--m);color:var(--mute)}
+.hsv{font:13.5px/1.5 var(--m);color:var(--ink);word-break:break-all}
+.hsv:empty::before{content:'—';color:var(--dim)}
+.hsv.shim{--a:var(--dim);--b:var(--ink)}
+.hsl li.match{background:rgba(91,132,255,.13)}
+.hsl li.match .hsa{color:var(--ink)}
+.cmp{margin-top:18px;display:grid;gap:8px}
+.cmp .field input{font-size:15px}
+.tp .src{margin-top:14px}
+/* hash identifier */
+.id-out:empty{display:none}
+.id-out{display:grid;gap:10px;margin-top:16px}
+.id-k{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;border:1px solid rgba(255,75,54,.55);background:rgba(255,75,54,.08);font-size:15.5px}
+.id-k svg{width:20px;height:20px;flex:none;margin-top:2px;color:var(--red)}
+.idc{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 16px;padding:14px 16px;border:1px solid var(--line);background:var(--bg)}
+.idc:first-of-type{border-color:var(--line2)}
+.idc h3{margin:0;font:700 18px/1.3 var(--d)}
+.idc p{grid-column:1/-1;margin:0;font-size:15px;color:var(--mute)}
+.idc .w{color:var(--yel)}
+.idc .hc{grid-column:1/-1;white-space:nowrap;justify-self:start;padding:2px 8px;border:1px solid var(--line2);font:500 13px var(--m);color:var(--ink)}
+.kb{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;color:var(--ink);white-space:nowrap}
+.kb::before{content:'';width:9px;height:9px;background:var(--kc,var(--dim))}
+.kb[data-k=slow]{--kc:var(--blue)}
+.kb[data-k=legacy],.kb[data-k=capture]{--kc:var(--yel)}
+.kb[data-k=fast],.kb[data-k=weak]{--kc:var(--red)}
+.id-n{font-size:14px;color:var(--dim)}
+/* generator */
+.gout{display:flex;align-items:center;gap:8px;min-height:76px;padding:10px 6px 10px 18px;border:1px solid var(--line2);background:var(--bg)}
+.gout output{flex:1;font:600 clamp(17px,2vw,22px)/1.45 var(--m);word-break:break-all;color:var(--ink)}
+.gout output.in{animation:gin .35s var(--out)}
+@keyframes gin{from{opacity:.15;transform:translateY(4px)}}
+.gbt{display:flex;flex:none}
+.ib.spin svg{animation:spin .5s var(--out)}
+.gst{margin:-4px 0 20px;font-size:15px;color:var(--mute)}
+.gst b{font:700 17px var(--m);color:var(--ink)}
+.gopt{display:grid;gap:14px}
+.rng{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3ch;align-items:center;gap:14px}
+.rng input{width:100%;height:32px;margin:0;accent-color:var(--red);cursor:pointer}
+.rng output{font:600 16px var(--m);text-align:right}
+.cks{display:flex;flex-wrap:wrap;gap:2px 22px}
+.ck{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:15px;font-weight:400!important;cursor:pointer}
+.ck input{position:absolute;opacity:0;width:1px;height:1px}
+.ck input:checked+.cb{background:var(--blue);border-color:var(--blue)}
+.ck input:checked+.cb path{stroke-dashoffset:0}
+.ck input:focus-visible+.cb{outline:2px solid var(--blue);outline-offset:2px}
+.tp .brow{margin-top:20px}
+#gsrc{flex:1 1 260px;margin:0}
+/* CVSS */
+.cvs{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.cvs-m{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
+.cvs-m>fieldset{grid-column:span 3}
+.cvs-m>fieldset:first-child{grid-column:1/-1}
+.cvs-m>fieldset:nth-child(n+6){grid-column:span 2}
+.cvs-m fieldset{min-width:0;margin:0;padding:0;border:0}
+.cvs-m legend{padding:0;margin-bottom:8px;font-weight:600;font-size:15px}
+.cvs-m legend small{font:500 12.5px var(--m);color:var(--dim);margin-left:6px}
+.cvs-m .seg span{padding:0 9px;font-size:13px}
+.cvs-d{margin:8px 0 0;font-size:13.5px;line-height:1.45;color:var(--dim)}
+.cvs-r{position:sticky;top:84px;display:grid;gap:16px}
+.cvs-card{padding:20px 22px 18px;border:1px solid var(--line2);background:var(--bg)}
+.cvs-k{margin:0 0 6px;font-size:14px;color:var(--dim)}
+.cvs-n{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+.cvs-n b{font:800 clamp(56px,6.5vw,78px)/1 var(--d);letter-spacing:-.02em}
+.sev{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:19px}
+.sev i{width:14px;height:14px;flex:none;background:var(--sc,var(--dim));transition:background-color .3s}
+.cvs-bar{position:relative;display:flex;height:10px;margin:20px 0 6px}
+.cvs-bar span{height:100%;background:var(--blue)}
+.cvs-bar span:nth-child(1){width:40%}
+.cvs-bar span:nth-child(2){width:30%;background:var(--yel);border-left:2px solid var(--bg)}
+.cvs-bar span:nth-child(3){width:20%;background:var(--red);border-left:2px solid var(--bg)}
+.cvs-bar span:nth-child(4){width:10%;background:repeating-linear-gradient(135deg,var(--red) 0 4px,#a3180c 4px 7px);border-left:2px solid var(--bg)}
+.cvs-bar i{position:absolute;top:-6px;bottom:-6px;left:calc(var(--x,0)*1%);width:4px;translate:-50% 0;background:var(--ink);box-shadow:0 0 0 2px var(--bg);transition:left .55s var(--spring)}
+.cvs-sc{position:relative;height:18px;font:500 12px var(--m);color:var(--dim)}
+.cvs-sc span{position:absolute;translate:-50% 0}
+.cvs-sc span:nth-child(1){left:0;translate:0}.cvs-sc span:nth-child(2){left:40%}.cvs-sc span:nth-child(3){left:70%}.cvs-sc span:nth-child(4){left:90%}.cvs-sc span:nth-child(5){left:100%;translate:-100% 0}
+.cvs-sub{display:flex;gap:28px;margin:12px 0 0}
+.cvs-sub dt{font-size:13.5px;color:var(--dim)}
+.cvs-sub dd{margin:0;font:600 18px var(--m)}
+.cvs-x{display:grid;gap:8px}
+.cvs-x .field input{font-size:14px;min-height:50px}
+.cvs-x .cvs-k{margin:6px 0 0}
+.exl .tex{display:inline-flex;align-items:center;gap:8px}
+/* spot the vulnerability */
+.spot{background:var(--bband);--bgx:var(--bband)}
+nav[data-sec=spot]{--nb:var(--bband)}
+.spot .sub{color:#aeb6c9}
+.spot .tg{border-color:rgba(255,255,255,.25);color:#dfe4ef}
+.game{background:#070a14;border:1px solid rgba(255,255,255,.14);box-shadow:12px 12px 0 -1px var(--bgx),12px 12px 0 0 rgba(91,132,255,.55);color:#dfe4ef}
+.g-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;min-height:56px;padding:10px 18px;border-bottom:1px solid rgba(255,255,255,.1);font-size:14px;color:#aeb6c9}
+.g-r{font:600 14px var(--m);color:#fff}
+.g-dots{display:flex;gap:6px;margin:0;padding:0;list-style:none}
+.g-dots li{width:11px;height:11px;border:1.5px solid rgba(255,255,255,.3);transition:background-color .3s,border-color .3s}
+.g-dots li.now{border-color:#fff}
+.g-dots li.p2{background:var(--blue);border-color:var(--blue)}
+.g-dots li.p1{background:var(--yel);border-color:var(--yel);border-radius:50%}
+.g-dots li.p0{background:var(--red);border-color:var(--red);clip-path:polygon(50% 0,100% 100%,0 100%);border:0}
+.g-ctx{padding:3px 9px;border:1px solid rgba(255,255,255,.2);font:500 12.5px var(--m);color:#dfe4ef}
+.g-s{margin-left:auto}
+.g-s b{font:700 19px var(--m);color:#fff}
+.g-b{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+.g-cw{min-width:0;padding:18px;border-right:1px solid rgba(255,255,255,.1)}
+.g-side{min-width:0;padding:18px 22px 22px}
+.g-q{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-weight:600;color:#fff}
+.g-q b{display:grid;place-items:center;width:26px;height:26px;flex:none;background:var(--red);color:#111;font:700 14px var(--m);transition:background-color .3s}
+.g-q.done b{background:var(--blue)}
+.code:focus-visible{outline-offset:2px}
+.code{padding:8px 0;border:1px solid rgba(255,255,255,.08);background:#04060c;font:14px/1.6 var(--m);overflow-x:auto;scrollbar-color:#353a45 transparent}
+.cl{display:grid;grid-template-columns:2.6em 1.6em max-content;align-items:center;width:100%;min-width:max-content;min-height:30px;padding:0 16px 0 0;border:0;border-left:3px solid transparent;background:none;color:#d7dbe6;font:inherit;text-align:left;white-space:pre;transition:background-color .15s,border-color .15s}
+.cl .no{padding-right:8px;text-align:right;color:#77809a;user-select:none}
+.cl .sgn{text-align:center;font-weight:700;user-select:none}
+button.cl:hover{background:rgba(255,255,255,.055)}
+button.cl[aria-pressed=true]{background:rgba(255,194,26,.13);border-left-color:var(--yel)}
+.cl.del{background:rgba(255,75,54,.13);border-left-color:var(--red)}
+.cl.del .sgn{color:#ff7a66}
+.cl.add{background:rgba(91,132,255,.15);border-left-color:var(--blue)}
+.cl.add .sgn{color:#9db4ff}
+.cl.mine .no{justify-self:end;margin-right:6px;padding:0 6px;background:var(--yel);color:#111;font-weight:700}
+.cl.mine.hit .no{background:#9db4ff}
+.g-leg{display:flex;flex-wrap:wrap;gap:8px 20px;margin:12px 0 0;font-size:13.5px;color:#aeb6c9}
+.g-leg[hidden]{display:none}
+.g-leg span{display:inline-flex;align-items:center;gap:8px}
+.g-leg i{display:inline-grid;place-items:center;min-width:24px;height:22px;padding:0 5px;font:700 12.5px var(--m);font-style:normal}
+.g-leg .m{background:var(--yel);color:#111}.g-leg .m.hit{background:#9db4ff}
+.g-leg .d{background:rgba(255,75,54,.13);border-left:3px solid var(--red);color:#ff7a66}
+.g-leg .a{background:rgba(91,132,255,.15);border-left:3px solid var(--blue);color:#9db4ff}
+.code .k{color:#ff8b78}.code .s{color:#ffd36b}.code .c{color:#8a93ad;font-style:italic}.code .n{color:#9db4ff}.code .f{color:#fff}.code .v{color:#9db4ff}
+.g-opts{display:grid;gap:8px}
+.g-o{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 12px;width:100%;min-height:58px;padding:8px 14px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.03);color:#eef1f8;text-align:left;transition:border-color .2s,background-color .2s,transform .25s var(--out)}
+.g-o small{grid-row:1;font:600 12.5px var(--m);color:#8c95ad}
+.g-o b{grid-row:2;font-weight:600;line-height:1.3}
+.g-o svg{grid-row:1/3;grid-column:2;width:20px;height:20px}
+.g-o:not(:disabled):hover{border-color:rgba(255,255,255,.45);transform:translateX(4px)}
+.g-o[aria-pressed=true]{border-color:var(--yel);background:rgba(255,194,26,.1)}
+.g-o.right{border-color:var(--blue);background:rgba(91,132,255,.16)}
+.g-o.right svg{color:#9db4ff}
+.g-o.wrong{border-color:var(--red);background:rgba(255,75,54,.13)}
+.g-o.wrong svg{color:#ff7a66}
+.g-o:disabled{cursor:default}
+.g-o:disabled:not(.right):not(.wrong){opacity:.45}
+#ghint{margin-top:10px;color:#aeb6c9}
+.g-rev{margin-top:16px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12)}
+.g-rev:not([hidden]){animation:fup .45s var(--out) both}
+.g-rev h3{margin:0 0 10px;font:800 22px var(--d);color:#fff}
+.g-rev h3:focus{outline:none}
+.g-rev h3 .pts{display:inline-block;margin-left:2px;padding:1px 8px;border:1px solid rgba(255,255,255,.3);font:700 .72em var(--m);vertical-align:.12em}
+.g-v{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px}
+.g-v li{display:flex;align-items:flex-start;gap:10px;font-size:15px;color:#dfe4ef}
+.g-v svg{width:19px;height:19px;flex:none;margin-top:2px}
+.g-v .y svg{color:#9db4ff}
+.g-v .n svg{color:#ff7a66}
+.g-rev p{margin:0 0 12px;font-size:15.5px;color:#c9cfdd}
+.g-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.g-chips a,.g-chips span{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:3px 10px;border:1px solid rgba(255,255,255,.22);font:500 13px var(--m);color:#eef1f8;text-decoration:none}
+.g-chips a:hover{border-color:#fff}
+.g-chips svg{width:14px;height:14px}
+.g-rev .g-py{font-size:14.5px;color:#aeb6c9}
+.g-py a{color:#fff;text-underline-offset:3px}
+.g-end{padding:clamp(22px,4vw,44px);display:grid;gap:18px}
+.g-end:not([hidden]){animation:fup .5s var(--out) both}
+.g-end h3{margin:0;font:800 clamp(60px,9vw,112px)/1 var(--d);color:#fff}
+.g-end h3 small{font-size:.32em;color:#8c95ad;letter-spacing:0}
+.g-end h3:focus{outline:none}
+.g-msg{margin:0;font-size:18px;color:#c9cfdd;max-width:40em}
+.g-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:8px}
+.g-list li{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid rgba(255,255,255,.12);font-size:14.5px;color:#c9cfdd}
+.g-list svg{width:18px;height:18px;flex:none}
+.g-list .y svg{color:#9db4ff}.g-list .h svg{color:var(--yel)}.g-list .n svg{color:#ff7a66}
+.g-list b{color:#fff;font-weight:600}
+.g-act{display:flex;flex-wrap:wrap;gap:12px}
+.spot .tbtn{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.25);color:#fff}
+.spot .tbtn:hover{border-color:#fff}
+@media(max-width:1100px){.cvs{grid-template-columns:minmax(0,1fr)}.cvs-r{display:contents}.cvs-card{order:-1;position:sticky;top:65px;z-index:3;box-shadow:0 10px 24px -12px rgba(0,0,0,.7)}.cvs-x{order:2}}
+@media(max-width:900px){.g-b{grid-template-columns:minmax(0,1fr)}.g-cw{border-right:0;border-bottom:1px solid rgba(255,255,255,.1)}.sniff{flex-basis:100%}}
+@media(max-width:760px){.io2{grid-template-columns:minmax(0,1fr);align-items:stretch}.swp{justify-self:center;margin:0;rotate:90deg}.iob .ta{min-height:120px}.jw-g{grid-template-columns:minmax(0,1fr)}
+  .tbt{flex-wrap:wrap}.tbt button{flex:1 1 33.3%;min-height:52px;padding:0 8px;box-shadow:inset 1px 0 var(--line),inset 0 -1px var(--line)}
+  .cvs-m{grid-template-columns:minmax(0,1fr)}.cvs-m>fieldset,.cvs-m>fieldset:first-child,.cvs-m>fieldset:nth-child(n+6){grid-column:1/-1}.cvs-card{padding:12px 16px}.cvs-n b{font-size:46px}.cvs-k{margin-bottom:2px}.cvs-bar{margin-top:12px}.cvs-sub{margin-top:6px}
+  .tbx,.game{box-shadow:6px 6px 0 -1px var(--bgx),6px 6px 0 0 var(--line2)}.game{box-shadow:6px 6px 0 -1px var(--bgx),6px 6px 0 0 rgba(91,132,255,.55)}}
+@media(max-width:480px){.tbt svg{display:none}.hsl li{grid-template-columns:minmax(0,1fr) 44px;row-gap:0;padding-top:8px}.hsa{grid-column:1/-1}.rng{grid-template-columns:minmax(0,1fr) 3ch}.rng label{grid-column:1/-1}.cvs-sub{gap:20px}.g-cw,.g-side{padding:14px}}
+@media(max-width:600px){.code{font-size:13px}.cl{grid-template-columns:2.2em 1.3em minmax(0,1fr);align-items:baseline;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere}}
+@media(pointer:coarse){.seg span,.tex{min-height:44px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<noscript><style>.case{grid-template-rows:1fr}.cg2{opacity:1;translate:none}.cbtn,#kbtn,.fab,#github,#lab,#terminal,#tools,#spot,.navl a[href="#github"],.navl a[href="#lab"],.navl a[href="#terminal"],.navl a[href="#tools"],.artbar,.avrow{display:none!important}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="px"><div class="wrap">
+  <a class="logo" href="#top" aria-label="Luqman Hafiz, home">
+    <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="var(--ink)"/><circle cx="13" cy="13" r="9" fill="var(--red)"/><rect x="22" y="4" width="14" height="14" fill="var(--yel)"/><path d="M4 36L18 22V36Z" fill="var(--blue)"/><path d="M22 22h14v14A14 14 0 0 1 22 22z" fill="var(--bg)"/></svg>
+    <span>Luqman Hafiz</span>
+  </a>
+  <div class="navl scroll"><a href="#about">About</a><a href="#education" hidden>Education</a><a href="#skills">Skills</a><a href="#work">Projects</a><a href="#github">GitHub</a><a href="#lab">Lab</a><a href="#tools">Tools</a><a href="#terminal">Terminal</a><a href="#contact">Contact</a></div>
+  <button class="kbtn" id="kbtn" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="kl">Search</span><kbd aria-hidden="true">Ctrl K</kbd></button>
+</div><div class="prog" id="prog" aria-hidden="true"></div></nav>
+
+<main id="main" tabindex="-1">
+<header class="band hero" id="top"><div class="wrap">
+  <div>
+    <h1 id="nm" aria-label="Luqmanul Hafiz Ahmad Fairul"><span class="ln" aria-hidden="true"><span>Luqmanul</span></span><span class="ln" aria-hidden="true"><span>Hafiz</span></span><span class="ln" aria-hidden="true"><span class="ol">Ahmad Fairul</span></span></h1>
+    <p class="role fade"><b>BCSS student</b> focused on cybersecurity, web development and databases.</p>
+    <div class="avrow fade"><div class="avs" id="avs" role="list" aria-label="Tools I use"></div><small>Tools I use</small></div>
+    <div class="links fade" id="hl"><noscript><a class="btn" href="https://www.linkedin.com/in/luqmanul-hafiz-ahmad-fairul-4256b7325" rel="me">LinkedIn</a> <a class="btn" href="https://github.com/LuQkun" rel="me">GitHub</a></noscript></div>
+  </div>
+  <div class="artcol">
+    <div class="art" id="art">
+      <div class="pic" id="pic">
+        <svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="cp" d="M100,100 m-84,0 a84,84 0 1,1 168,0 a84,84 0 1,1 -168,0"/></defs><text><textPath href="#cp" textLength="524" lengthAdjust="spacing">BCSS student · cybersecurity · web dev · databases · </textPath></text></svg>
+        <div class="face"><span class="org" aria-hidden="true"></span><span class="ph" aria-hidden="true">LH</span></div>
+      </div>
+    </div>
+    <div class="artbar">
+      <span class="tip"><svg viewBox="0 0 46 34" aria-hidden="true"><path d="M3 30c9-2 22-6 30-22M26 10l8-3 1 9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Tap a tile to turn it</span>
+      <button class="mix" id="mix" type="button"></button>
+    </div>
+  </div>
+</div></header>
+
+<div class="now px"><div class="wrap"><b>Now</b><span>Studying for my BCSS and <span class="shim">putting this site together</span>.</span><span class="upd">Updated Dec 2026</span></div></div>
+
+<section class="band about" id="about"><div class="wrap">
+  <div>
+    <h2>About</h2>
+    <div class="adeco" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
+  </div>
+  <div>
+    <p class="big">I'm Luqmanul Hafiz, a BCSS student focused on cybersecurity: how attacks work, and what stops them.</p>
+    <p>Alongside security I study web development and databases. This site brings together my projects, my code on GitHub and a few working tools, like the password lab and the terminal further down.</p>
+    <dl class="facts">
+      <div><dt>Studying</dt><dd>BCSS</dd></div>
+      <div><dt>Focus</dt><dd>Cybersecurity</dd></div>
+      <div><dt>Also</dt><dd>Web development, databases</dd></div>
+    </dl>
+    <a class="more" href="https://www.linkedin.com/in/luqmanul-hafiz-ahmad-fairul-4256b7325" target="_blank" rel="me noopener"><span>More on LinkedIn</span><i class="ar"></i></a>
+  </div>
+</div></section>
+
+<section class="band edu" id="education" aria-labelledby="eduh" hidden><div class="wrap">
+  <div class="head"><div><h2 id="eduh">Education</h2><p class="sub" id="edus"></p></div></div>
+  <ol class="tl" id="tl"></ol>
+  <div class="certs" id="certs"></div>
+</div></section>
+
+<section class="band skills" id="skills"><div class="wrap">
+  <h2>Skills</h2>
+  <p class="sub">What I study and use. Pick a skill to see what it is and where it shows up on this site.</p>
+  <div class="sx">
+    <div class="sx-tabs" id="sxt" role="tablist" aria-label="Skill categories"></div>
+    <div class="sx-p" id="sxp" role="tabpanel">
+      <ul class="sx-g" id="sxg" aria-label="Skills"></ul>
+      <div class="sx-d" id="sxd" aria-live="polite"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band work" id="work"><div class="wrap">
+  <div class="head"><h2>Projects</h2><p class="sub">My final-year project, coursework and the tools built into this site. For team projects I say exactly which part was mine.</p></div>
+  <div class="plist">
+    <article class="proj" id="case-pyvuln">
+      <div class="prow">
+        <div>
+          <p class="kick"><span class="tg on">In progress</span><span class="tg">Final-year project</span></p>
+          <h3>PyVuln Detector</h3>
+          <p>A fine-tuned CodeBERT model that flags vulnerable Python functions by CWE and suggests a fix, to be benchmarked against Bandit.</p>
+          <span class="meta">Python · CodeBERT · scikit-learn · 2026</span>
+          <div class="pact"><button class="more cbtn" type="button" aria-expanded="false" aria-controls="cs-pyvuln"><span><span class="swap" data-v="Read the case study"><span>Read the case study</span></span></span><i class="ar"></i></button><a class="more" href="https://github.com/LuQkun/pyvuln-detector" target="_blank" rel="noopener"><span>Code on GitHub<span class="sr"> (opens in a new tab)</span></span><i class="ar"></i></a></div>
+        </div>
+        <div class="pvis" aria-hidden="true"><svg class="part a-pv" viewBox="0 0 420 210" focusable="false"><circle class="b" cx="318" cy="74" r="66"/><rect class="c" x="74" y="20" width="210" height="172"/><rect class="l" x="96" y="42" width="120" height="10"/><rect class="l" x="96" y="64" width="150" height="10"/><rect class="l" x="116" y="86" width="96" height="10"/><rect class="r hot" x="116" y="108" width="132" height="10"/><rect class="l" x="116" y="130" width="70" height="10"/><rect class="l" x="96" y="152" width="110" height="10"/><g class="lens"><circle class="s" cx="232" cy="113" r="38"/><path class="k" d="M256 147l12-12 40 40-12 12z"/></g></svg></div>
+      </div>
+      <div class="case" id="cs-pyvuln"><div class="case-in"><div class="cg2">
+        <div>
+          <h4>Overview</h4>
+          <p>My final-year project. It detects selected vulnerabilities in Python functions, labels each one with its CWE and shows remediation guidance based on CWE and OWASP. Code is analysed statically and never run.</p>
+          <h4>Done so far</h4>
+          <ul class="dec">
+            <li><b>Real vulnerability data.</b> Functions come from CVEfixes, a dataset of fixes for published CVEs, downloaded with resume and retries and loaded into SQLite.</li>
+            <li><b>Five CWEs plus a safe class.</b> Cross-site scripting, path traversal, open redirect, server-side request forgery and code injection, picked after measuring how often each appears.</li>
+            <li><b>Cleaned from 7,568 to 1,637 functions.</b> Ambiguous multi-CWE rows, conflicting labels and duplicates are removed, and no repository contributes more than 25 vulnerable functions.</li>
+            <li><b>No leakage between splits.</b> Training, validation and test sets are split by repository, so the model is never tested on code from a project it learned from.</li>
+            <li><b>Training ready, not run yet.</b> A Colab notebook fine-tunes microsoft/codebert-base with 5-fold cross-validation and a class-weighted loss, scored on macro-F1. There are no results to report yet.</li>
+          </ul>
+          <h4>Next</h4>
+          <p>Train and evaluate against Bandit, map each CWE to fix guidance, then build a Flask app with input validation, rate limiting and CSRF protection that deletes submitted code after analysis.</p>
+          <ul class="chips" aria-label="Tech stack"><li>Python</li><li>pandas</li><li>scikit-learn</li><li>PyTorch</li><li>Hugging Face Transformers</li><li>SQLite</li><li>Google Colab</li></ul>
+        </div>
+        <div>
+          <figure class="dia">
+            <div class="scroll"><svg viewBox="0 0 640 252" role="img" aria-label="Built so far: CVEfixes data is loaded into SQLite, 7,568 Python functions are extracted, cleaned to 1,637 labelled functions and split by repository. Next: fine-tune CodeBERT, evaluate against Bandit, then build the Flask app with fix guidance.">
+              <defs><marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ahf"/></marker></defs>
+              <text class="lbl" x="12" y="20">Built</text>
+              <rect class="bx b" x="12" y="30" width="108" height="52"/><text x="66" y="52" text-anchor="middle">CVEfixes</text><text class="lbl" x="66" y="69" text-anchor="middle">real CVE fixes</text>
+              <rect class="bx b" x="139" y="30" width="108" height="52"/><text x="193" y="52" text-anchor="middle">SQLite</text><text class="lbl" x="193" y="69" text-anchor="middle">local database</text>
+              <rect class="bx b" x="266" y="30" width="108" height="52"/><text x="320" y="52" text-anchor="middle">Functions</text><text class="lbl" x="320" y="69" text-anchor="middle">7,568 extracted</text>
+              <rect class="bx b" x="393" y="30" width="108" height="52"/><text x="447" y="52" text-anchor="middle">Cleaned</text><text class="lbl" x="447" y="69" text-anchor="middle">1,637 labelled</text>
+              <rect class="bx r" x="520" y="30" width="108" height="52"/><text x="574" y="52" text-anchor="middle">Split by repo</text><text class="lbl acc" x="574" y="69" text-anchor="middle">no leakage</text>
+              <line class="ar2" x1="120" y1="56" x2="136" y2="56" marker-end="url(#ah3)"/>
+              <line class="ar2" x1="247" y1="56" x2="263" y2="56" marker-end="url(#ah3)"/>
+              <line class="ar2" x1="374" y1="56" x2="390" y2="56" marker-end="url(#ah3)"/>
+              <line class="ar2" x1="501" y1="56" x2="517" y2="56" marker-end="url(#ah3)"/>
+              <text class="lbl" x="12" y="128">Next</text>
+              <line class="ar2 dsh" x1="574" y1="82" x2="574" y2="134" marker-end="url(#ah3)"/>
+              <rect class="bx nx" x="444" y="138" width="184" height="52"/><text x="536" y="160" text-anchor="middle">Fine-tune CodeBERT</text><text class="lbl" x="536" y="177" text-anchor="middle">5-fold, weighted loss</text>
+              <rect class="bx nx" x="228" y="138" width="184" height="52"/><text x="320" y="160" text-anchor="middle">Evaluate vs Bandit</text><text class="lbl" x="320" y="177" text-anchor="middle">precision, recall, F1</text>
+              <rect class="bx nx" x="12" y="138" width="184" height="52"/><text x="104" y="160" text-anchor="middle">Flask web app</text><text class="lbl" x="104" y="177" text-anchor="middle">CWE + OWASP fix guidance</text>
+              <line class="ar2 dsh" x1="444" y1="164" x2="415" y2="164" marker-end="url(#ah3)"/>
+              <line class="ar2 dsh" x1="228" y1="164" x2="199" y2="164" marker-end="url(#ah3)"/>
+              <rect class="bx b" x="12" y="220" width="14" height="14"/><text class="lbl" x="34" y="232">built</text>
+              <rect class="bx nx" x="84" y="220" width="14" height="14"/><text class="lbl" x="106" y="232">next</text>
+            </svg></div>
+            <figcaption>The data pipeline is built. Fine-tuning, evaluation and the app come next.<span class="dh" aria-hidden="true">Scroll sideways to see the whole diagram.</span></figcaption>
+          </figure>
+          <figure class="dia chart">
+            <div class="hb">
+              <p class="ch">Functions per class after cleaning</p>
+              <div class="hb-m" role="list" aria-label="Functions per class">
+                <div class="hb-r" role="listitem" data-tip="SAFE · no vulnerability&#10;1,088 functions&#10;train 759 · validation 178 · test 151"><span class="hb-l"><b>SAFE</b><small>no vulnerability</small></span><span class="hb-t"><i style="--w:90.67%"></i></span><span class="hb-v">1,088</span><span class="sr">: train 759, validation 178, test 151</span></div>
+                <div class="hb-r" role="listitem" data-tip="CWE-79 · cross-site scripting&#10;148 functions&#10;train 107 · validation 20 · test 21"><span class="hb-l"><b>CWE-79</b><small>cross-site scripting</small></span><span class="hb-t"><i style="--w:12.33%"></i></span><span class="hb-v">148</span><span class="sr">: train 107, validation 20, test 21</span></div>
+                <div class="hb-r" role="listitem" data-tip="CWE-22 · path traversal&#10;123 functions&#10;train 82 · validation 16 · test 25"><span class="hb-l"><b>CWE-22</b><small>path traversal</small></span><span class="hb-t"><i style="--w:10.25%"></i></span><span class="hb-v">123</span><span class="sr">: train 82, validation 16, test 25</span></div>
+                <div class="hb-r" role="listitem" data-tip="CWE-601 · open redirect&#10;105 functions&#10;train 84 · validation 10 · test 11"><span class="hb-l"><b>CWE-601</b><small>open redirect</small></span><span class="hb-t"><i style="--w:8.75%"></i></span><span class="hb-v">105</span><span class="sr">: train 84, validation 10, test 11</span></div>
+                <div class="hb-r" role="listitem" data-tip="CWE-918 · server-side request forgery&#10;87 functions&#10;train 51 · validation 25 · test 11"><span class="hb-l"><b>CWE-918</b><small>request forgery (SSRF)</small></span><span class="hb-t"><i style="--w:7.25%"></i></span><span class="hb-v">87</span><span class="sr">: train 51, validation 25, test 11</span></div>
+                <div class="hb-r" role="listitem" data-tip="CWE-94 · code injection&#10;86 functions&#10;train 76 · validation 4 · test 6"><span class="hb-l"><b>CWE-94</b><small>code injection</small></span><span class="hb-t"><i style="--w:7.17%"></i></span><span class="hb-v">86</span><span class="sr">: train 76, validation 4, test 6</span></div>
+              </div>
+              <div class="hb-ax" aria-hidden="true"><span></span><div><span style="left:0">0</span><span style="left:25%">300</span><span style="left:50%">600</span><span style="left:75%">900</span><span style="left:100%">1,200</span></div><span></span></div>
+            </div>
+            <figcaption>1,637 functions in all. SAFE outnumbers each CWE 7 to 13 times, so training weights the loss by class. Hover, tap or use the arrow keys on a bar for its split.</figcaption>
+          </figure>
+        </div>
+      </div></div></div>
+    </article>
+    <article class="proj" id="case-securetask">
+      <div class="prow">
+        <div>
+          <p class="kick"><span class="tg">Team of 4</span><span class="tg">Lead developer</span></p>
+          <h3>SecureTask</h3>
+          <p>A task manager built against the OWASP Top 10 with Django and MySQL. I was the lead developer and security architect.</p>
+          <span class="meta">Django · MySQL · REST API · 2026</span>
+          <div class="pact"><button class="more cbtn" type="button" aria-expanded="false" aria-controls="cs-securetask"><span><span class="swap" data-v="Read the case study"><span>Read the case study</span></span></span><i class="ar"></i></button><a class="more" href="https://github.com/iqbal-labqi/secure-task-management-system" target="_blank" rel="noopener"><span>Code on GitHub<span class="sr"> (opens in a new tab)</span></span><i class="ar"></i></a></div>
+        </div>
+        <div class="pvis" aria-hidden="true"><svg class="part a-st" viewBox="0 0 420 210" focusable="false"><circle class="y" cx="92" cy="166" r="38"/><rect class="c" x="60" y="24" width="190" height="150"/><rect class="s2" x="82" y="46" width="22" height="22"/><rect class="l" x="118" y="52" width="108" height="10"/><path class="tk t1" d="M86 57l6 6 10-12"/><rect class="s2" x="82" y="88" width="22" height="22"/><rect class="l" x="118" y="94" width="86" height="10"/><path class="tk t2" d="M86 99l6 6 10-12"/><rect class="s2" x="82" y="130" width="22" height="22"/><rect class="l" x="118" y="136" width="98" height="10"/><path class="tk t3" d="M86 141l6 6 10-12"/><g class="sh"><path class="r" d="M310 22l70 22v58c0 46-30 76-70 94-40-18-70-48-70-94V44z"/><path class="ok" d="M286 108l16 16 32-34"/></g></svg></div>
+      </div>
+      <div class="case" id="cs-securetask"><div class="case-in"><div class="cg2">
+        <div>
+          <h4>Overview</h4>
+          <p>Built for a Secure Software Development course: accounts, tasks, profiles, an admin panel and a REST API, with each security control mapped to an OWASP Top 10 risk.</p>
+          <h4>Security decisions</h4>
+          <ul class="dec">
+            <li><b>Owner checks on every task (A01).</b> Pages and the API load only the signed-in user&rsquo;s own tasks (admins excepted), and the server sets the owner, so changing an ID in the URL gives a 404 instead of someone else&rsquo;s data.</li>
+            <li><b>Brute-force lockout (A07).</b> django-axes locks an account for an hour after five failed sign-ins, and sessions end after 30 minutes idle.</li>
+            <li><b>Uploads checked by content (A04).</b> Profile images are capped at 2&nbsp;MB, checked by extension and by their real MIME type with python-magic, and saved under random UUID names.</li>
+            <li><b>Locked-down responses (A05).</b> Content Security Policy, X-Frame-Options DENY, nosniff and HttpOnly, SameSite cookies, plus HSTS outside debug mode.</li>
+            <li><b>API guardrails.</b> Every endpoint needs a login, user and audit endpoints are admin-only, and requests are throttled to 20 an hour anonymous and 200 an hour per user.</li>
+            <li><b>Audit trail (A09).</b> Sign-ins, failures and task changes are logged for admins without storing passwords. All queries go through the ORM, with no raw SQL (A03).</li>
+          </ul>
+          <ul class="chips" aria-label="Tech stack"><li>Python</li><li>Django 4.2</li><li>Django REST Framework</li><li>MySQL</li><li>Bootstrap 5</li><li>django-axes</li><li>django-csp</li><li>Snyk</li></ul>
+        </div>
+        <div>
+          <figure class="dia">
+            <div class="scroll"><svg viewBox="0 0 640 236" role="img" aria-label="A browser request passes Django middleware for security headers and CSP, sessions and CSRF, and the django-axes lockout. Views and the REST API then apply owner checks, roles and throttling, and reach MySQL only through the ORM.">
+              <defs><marker id="ah4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ahf"/></marker><marker id="ah4b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ahb"/></marker></defs>
+              <rect class="bx" x="12" y="98" width="96" height="48"/><text x="60" y="119" text-anchor="middle">browser</text><text class="lbl" x="60" y="135" text-anchor="middle">HTTPS</text>
+              <line class="ar2" x1="108" y1="122" x2="164" y2="122" marker-end="url(#ah4)"/>
+              <text class="lbl" x="150" y="20">Django app</text>
+              <rect class="bd" x="150" y="30" width="478" height="196"/>
+              <text class="lbl" x="168" y="50">middleware, on every request</text>
+              <rect class="bx" x="168" y="58" width="168" height="132"/>
+              <line class="dv" x1="168" y1="102" x2="336" y2="102"/><line class="dv" x1="168" y1="146" x2="336" y2="146"/>
+              <text x="252" y="85" text-anchor="middle">CSP + headers</text>
+              <text x="252" y="129" text-anchor="middle">session + CSRF</text>
+              <text x="252" y="173" text-anchor="middle">axes lockout</text>
+              <line class="ar2" x1="336" y1="86" x2="376" y2="86" marker-end="url(#ah4)"/>
+              <rect class="bx b" x="380" y="58" width="230" height="60"/><text x="495" y="83" text-anchor="middle">views + REST API</text><text class="lbl blu" x="495" y="102" text-anchor="middle">owner checks · roles · throttling</text>
+              <line class="ar2 blu" x1="430" y1="118" x2="430" y2="148" marker-end="url(#ah4b)"/>
+              <rect class="bx" x="380" y="152" width="100" height="40"/><text x="430" y="177" text-anchor="middle">ORM</text>
+              <line class="ar2" x1="480" y1="172" x2="506" y2="172" marker-end="url(#ah4)"/>
+              <rect class="bx" x="510" y="152" width="100" height="40"/><text x="560" y="177" text-anchor="middle">MySQL</text>
+              <text class="lbl" x="430" y="210" text-anchor="middle">no raw SQL</text><text class="lbl" x="560" y="210" text-anchor="middle">tasks · users · audit</text>
+            </svg></div>
+            <figcaption>Every request passes the middleware checks before a view runs, and every query goes through the ORM.<span class="dh" aria-hidden="true">Scroll sideways to see the whole diagram.</span></figcaption>
+          </figure>
+          <div class="shots" data-g="securetask">
+            <button class="shot" type="button"><img src="img/st-login-t.jpg" data-full="img/st-login.jpg" alt="SecureTask sign-in page with username and password fields" width="480" height="300" loading="lazy" decoding="async"><span>Sign-in, locked after five failures</span></button>
+            <button class="shot" type="button"><img src="img/st-dash-t.jpg" data-full="img/st-dash.jpg" alt="SecureTask dashboard for a demo user: task counts by status and a list of recent tasks" width="480" height="300" loading="lazy" decoding="async"><span>Dashboard, with demo data</span></button>
+            <button class="shot" type="button"><img src="img/st-audit-t.jpg" data-full="img/st-audit.jpg" alt="Admin audit log: three failed sign-ins for the admin account, followed by a successful one" width="480" height="300" loading="lazy" decoding="async"><span>Audit log of failed sign-ins</span></button>
+          </div>
+        </div>
+      </div></div></div>
+    </article>
+    <article class="proj" id="case-coldchain">
+      <div class="prow">
+        <div>
+          <p class="kick"><span class="tg on">In progress</span><span class="tg">Team of 4</span></p>
+          <h3>Cold-chain monitor</h3>
+          <p>An IoT monitor for a vaccine fridge that watches temperature, the door and mains power, with security built in. I built the dashboards and the security monitoring rules.</p>
+          <span class="meta">Node-RED · MQTT · ESP32 · Raspberry Pi · 2026</span>
+          <div class="pact"><button class="more cbtn" type="button" aria-expanded="false" aria-controls="cs-coldchain"><span><span class="swap" data-v="Read the case study"><span>Read the case study</span></span></span><i class="ar"></i></button><a class="more" href="https://github.com/arffimrxn/secure-coldchain-monitor-iot-security" target="_blank" rel="noopener"><span>Code on GitHub<span class="sr"> (opens in a new tab)</span></span><i class="ar"></i></a></div>
+        </div>
+        <div class="pvis" aria-hidden="true"><svg class="part a-cc" viewBox="0 0 420 210" focusable="false"><circle class="b" cx="104" cy="120" r="64"/><rect class="c" x="150" y="14" width="118" height="184"/><rect class="l" x="150" y="72" width="118" height="4"/><rect class="k" x="248" y="34" width="6" height="24"/><rect class="k" x="248" y="92" width="6" height="40"/><rect class="s3" x="306" y="40" width="22" height="122" rx="11"/><rect class="r merc" x="313" y="56" width="8" height="106"/><circle class="r" cx="317" cy="168" r="18"/><path class="w w1" d="M350 58a16 16 0 0 1 0 22"/><path class="w w2" d="M362 48a30 30 0 0 1 0 42"/><path class="w w3" d="M374 38a44 44 0 0 1 0 62"/></svg></div>
+      </div>
+      <div class="case" id="cs-coldchain"><div class="case-in"><div class="cg2">
+        <div>
+          <h4>Overview</h4>
+          <p>Vaccines spoil silently. A warm fridge, an open door or a power cut can ruin a batch, and an attacker who can fake or hide those alerts turns a security problem into a safety one. Two ESP32 sensor nodes report over MQTT to a Raspberry Pi gateway, which forwards readings to a oneM2M platform. Built for an IoT Application Security course.</p>
+          <h4>My part</h4>
+          <ul class="dec">
+            <li><b>Clinic dashboard.</b> Live temperature, door and power status in Node-RED, with a watchdog that marks a sensor stale after 15 seconds of silence and offline after 30, and ignores replayed MQTT messages so old data can&rsquo;t pass as live.</li>
+            <li><b>Security operations tab.</b> Three detection rules across two layers: device integrity (replayed or missing sequence numbers, implausible temperatures, malformed messages), gateway events (failed SSH and MQTT sign-ins, ACL denials, with an extra alert for 3 in 60 seconds) and statistical anomalies (message floods, unusual temperatures).</li>
+            <li><b>Evidence that exports safely.</b> A 90-day event log with CSV export that blocks spreadsheet formula injection, and alert acknowledgements that leave an audit entry.</li>
+            <li><b>Least privilege.</b> The dashboard reads only telemetry and security topics and can publish to just one command topic.</li>
+            <li><b>Groundwork for mutual TLS.</b> A PKI script (EC P-256 CA, a certificate per device and service, a revocation list), ECDSA-signed config updates that passed all five tamper, wrong-key, rollback and replay tests, and a log shipper that turns gateway logs into alerts.</li>
+          </ul>
+          <h4>Not done yet</h4>
+          <p>Mutual TLS on the broker is the next stage. Until then the lab still runs plain MQTT on port 1883, and the dashboard has no login.</p>
+          <ul class="chips" aria-label="Tech stack"><li>Node-RED</li><li>MQTT (Mosquitto)</li><li>ESP32</li><li>Raspberry Pi 4</li><li>oneM2M (Mobius)</li><li>OpenSSL</li><li>Python</li></ul>
+        </div>
+        <div>
+          <figure class="dia">
+            <div class="scroll"><svg viewBox="0 0 640 286" role="img" aria-label="Two ESP32 nodes publish readings over MQTT to the Mosquitto broker on a Raspberry Pi 4 gateway. bridge.py forwards them over HTTPS to the Mobius oneM2M platform. My parts, marked in red: the Node-RED dashboards, which read telemetry and alerts and can publish one command topic, and the log shipper, which publishes gateway security alerts.">
+              <defs><marker id="ah5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ahf"/></marker><marker id="ah5r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ahr"/></marker></defs>
+              <text class="lbl" x="12" y="22">ESP32 nodes</text>
+              <rect class="bx" x="12" y="40" width="122" height="52"/><text x="73" y="62" text-anchor="middle">Node 1 · fridge</text><text class="lbl" x="73" y="79" text-anchor="middle">temp · door · buzzer</text>
+              <rect class="bx" x="12" y="130" width="122" height="52"/><text x="73" y="152" text-anchor="middle">Node 2 · power</text><text class="lbl" x="73" y="169" text-anchor="middle">mains sensing</text>
+              <text class="lbl" x="176" y="22">Raspberry Pi 4 gateway</text>
+              <rect class="bd" x="176" y="30" width="276" height="226"/>
+              <rect class="bx" x="196" y="50" width="236" height="46"/><text x="314" y="70" text-anchor="middle">Mosquitto broker</text><text class="lbl" x="314" y="87" text-anchor="middle">MQTT · port 1883 for now</text>
+              <line class="ar2" x1="134" y1="66" x2="192" y2="66" marker-end="url(#ah5)"/><text class="lbl" x="139" y="58">MQTT</text>
+              <polyline class="ar2" points="134,156 156,156 156,84 192,84" marker-end="url(#ah5)"/>
+              <rect class="bx r" x="196" y="118" width="108" height="40"/><text x="250" y="143" text-anchor="middle">log shipper</text>
+              <line class="ar2 acc" x1="250" y1="118" x2="250" y2="100" marker-end="url(#ah5r)"/>
+              <rect class="bx" x="324" y="118" width="108" height="40"/><text x="378" y="143" text-anchor="middle">bridge.py</text>
+              <line class="ar2" x1="378" y1="96" x2="378" y2="114" marker-end="url(#ah5)"/>
+              <line class="ar2 acc" x1="314" y1="100" x2="314" y2="190" marker-start="url(#ah5r)" marker-end="url(#ah5r)"/><text class="lbl acc" x="320" y="178">read + 1 cmd topic</text>
+              <rect class="bx r" x="196" y="194" width="236" height="48"/><text x="314" y="215" text-anchor="middle">Node-RED dashboards</text><text class="lbl" x="314" y="232" text-anchor="middle">clinic tab + security tab</text>
+              <line class="ar2" x1="432" y1="138" x2="482" y2="138" marker-end="url(#ah5)"/><text class="lbl" x="440" y="130">HTTPS</text>
+              <rect class="bx" x="486" y="112" width="142" height="52"/><text x="557" y="134" text-anchor="middle">Mobius</text><text class="lbl" x="557" y="151" text-anchor="middle">oneM2M platform</text>
+              <rect class="bx r" x="12" y="232" width="14" height="14"/><text class="lbl" x="34" y="244">my part</text>
+            </svg></div>
+            <figcaption>Red marks my part. Readings flow from the ESP32 nodes through the Pi&rsquo;s broker to the oneM2M platform.<span class="dh" aria-hidden="true">Scroll sideways to see the whole diagram.</span></figcaption>
+          </figure>
+          <div class="shots" data-g="coldchain">
+            <button class="shot" type="button"><img src="img/cc-dash-t.jpg" data-full="img/cc-dash.jpg" alt="Smart Fridge Monitor dashboard: a system overview diagram, the fridge temperature panel and both sensor nodes flagged offline" width="480" height="300" loading="lazy" decoding="async"><span>Clinic tab during a bench test</span></button>
+            <button class="shot" type="button"><img src="img/cc-soc-t.jpg" data-full="img/cc-soc.jpg" alt="Security Ops tab: alarm controls, a 24-hour summary with 8 critical events, and a live log of detection rule alerts" width="480" height="300" loading="lazy" decoding="async"><span>Security tab with three rules firing</span></button>
+            <button class="shot" type="button"><img src="img/cc-ice-t.jpg" data-full="img/cc-ice.jpg" alt="Temperature probe hanging inside an ice-filled cool box" width="480" height="300" loading="lazy" decoding="async"><span>Probe test in an ice box (team hardware)</span></button>
+          </div>
+        </div>
+      </div></div></div>
+    </article>
+    <article class="proj" id="case-password-lab">
+      <div class="prow">
+        <div>
+          <h3>Password lab</h3>
+          <p>Strength estimate with zxcvbn, plus a breach check against Have I Been Pwned that only ever sends a five-character hash prefix.</p>
+          <span class="meta">JavaScript · Web Crypto · 2026</span>
+          <div class="pact"><a class="more" href="#lab"><span>Open the lab</span><i class="ar"></i></a><button class="more cbtn" type="button" aria-expanded="false" aria-controls="cs-password-lab"><span><span class="swap" data-v="Read the case study"><span>Read the case study</span></span></span><i class="ar"></i></button></div>
+        </div>
+        <div class="pvis lockart" aria-hidden="true"><i class="k1"></i><i class="k2"></i><i class="k3"></i><i class="k4"></i></div>
+      </div>
+      <div class="case" id="cs-password-lab"><div class="case-in"><div class="cg2">
+        <div>
+          <h4>Overview</h4>
+          <p>Estimates how long a password would survive an offline attack, then checks whether it has appeared in known breaches, without the password or its full hash ever leaving the browser.</p>
+          <h4>Decisions</h4>
+          <ul class="dec">
+            <li><b>k-anonymity for the breach check.</b> Only the first five characters of the SHA-1 hash are sent. The API answers with every suffix that shares that prefix, and the match happens locally.</li>
+            <li><b>An honest strength label.</b> The label comes from the estimated crack time at 10 billion guesses a second, so a clever-looking Tr0ub4dor&amp;3 still rates as very weak.</li>
+            <li><b>Loaded only when used.</b> The roughly 800 KB zxcvbn library is fetched the first time you touch the tool, never on page load.</li>
+            <li><b>Still useful offline.</b> If the breach API can&rsquo;t be reached, a built-in list of common passwords takes over, and the result says so.</li>
+            <li><b>Nothing stored.</b> The password lives only in the input field: no storage, no logging, no analytics.</li>
+          </ul>
+          <ul class="chips" aria-label="Tech stack"><li>JavaScript</li><li>Web Crypto API</li><li>zxcvbn 4.4.2</li><li>Have I Been Pwned range API</li></ul>
+        </div>
+        <div>
+          <figure class="dia">
+            <div class="scroll"><svg viewBox="0 0 640 300" role="img" aria-label="The password and its full hash stay in the browser. Only a five-character prefix goes to the breach API, which returns matching suffixes for a local comparison. zxcvbn is fetched from jsDelivr on first use.">
+              <defs><marker id="ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ahf"/></marker><marker id="ah1r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ahr"/></marker></defs>
+              <text class="lbl" x="12" y="20">Your browser</text>
+              <rect class="bd" x="12" y="30" width="616" height="160"/>
+              <rect class="bx" x="32" y="58" width="124" height="44"/><text class="mono" x="94" y="84" text-anchor="middle">password</text>
+              <rect class="pre" x="248" y="58" width="70" height="44"/><text class="mono w" x="283" y="84" text-anchor="middle">F3BBB</text>
+              <rect class="suf" x="318" y="58" width="110" height="44"/><text class="mono" x="373" y="84" text-anchor="middle">D66A6…</text>
+              <rect class="bx" x="490" y="58" width="118" height="44"/><text x="549" y="77" text-anchor="middle">compare</text><text x="549" y="93" text-anchor="middle">locally</text>
+              <rect class="bx" x="32" y="126" width="176" height="44"/><text x="120" y="152" text-anchor="middle">zxcvbn → crack time</text>
+              <line class="ar2" x1="156" y1="80" x2="244" y2="80" marker-end="url(#ah1)"/><text class="lbl" x="200" y="72" text-anchor="middle">SHA-1</text>
+              <line class="ar2" x1="428" y1="80" x2="486" y2="80" marker-end="url(#ah1)"/><text class="lbl" x="457" y="72" text-anchor="middle">keep</text>
+              <line class="ar2" x1="94" y1="102" x2="94" y2="122" marker-end="url(#ah1)"/>
+              <line class="ar2 acc" x1="283" y1="102" x2="283" y2="222" marker-end="url(#ah1r)"/><text class="lbl acc" x="292" y="150">5 characters only</text>
+              <polyline class="ar2" points="430,226 430,150 549,150 549,106" marker-end="url(#ah1)"/><text class="lbl" x="490" y="142" text-anchor="middle">suffix list</text>
+              <line class="ar2 dsh" x1="120" y1="226" x2="120" y2="174" marker-end="url(#ah1)"/><text class="lbl" x="128" y="208">on first use</text>
+              <rect class="bx" x="230" y="226" width="230" height="44"/><text class="mono" x="345" y="252" text-anchor="middle">api.pwnedpasswords.com</text>
+              <rect class="bx" x="32" y="226" width="176" height="44"/><text class="mono" x="120" y="252" text-anchor="middle">cdn.jsdelivr.net</text>
+            </svg></div>
+            <figcaption>The password and its full hash stay in the browser. Only a five-character prefix crosses to the breach API.<span class="dh" aria-hidden="true">Scroll sideways to see the whole diagram.</span></figcaption>
+          </figure>
+          <div class="shots" data-g="lab">
+            <button class="shot" type="button"><img src="img/lab-weak-t.jpg" data-full="img/lab-weak.jpg" alt="Password lab showing Tr0ub4dor&amp;3 rated very weak, cracked in about 10 seconds" width="480" height="300" loading="lazy" decoding="async"><span>A clever-looking password, rated honestly</span></button>
+            <button class="shot" type="button"><img src="img/lab-strong-t.jpg" data-full="img/lab-strong.jpg" alt="Password lab showing a random 20-character password rated very strong, cracked in centuries" width="480" height="300" loading="lazy" decoding="async"><span>A random 20-character password</span></button>
+            <button class="shot" type="button"><img src="img/lab-story-t.jpg" data-full="img/lab-story.jpg" alt="Breach-check story at its last step: the hash of hunter2 split into a five-character prefix sent to the API and a suffix kept in the browser, then matched against the returned list" width="480" height="300" loading="lazy" decoding="async"><span>The private check, step by step</span></button>
+          </div>
+        </div>
+      </div></div></div>
+    </article>
+    <article class="proj" id="case-shadowfit">
+      <div class="prow">
+        <div>
+          <p class="kick"><span class="tg">Team of 4</span><span class="tg">UI designer</span></p>
+          <h3>ShadowFit</h3>
+          <p>A Flutter workout tracker that presents training as a game, with hunter ranks, levels and EXP. I designed the interface and its anime-inspired look.</p>
+          <span class="meta">Flutter · Dart · SQLite · 2026</span>
+          <div class="pact"><button class="more cbtn" type="button" aria-expanded="false" aria-controls="cs-shadowfit"><span><span class="swap" data-v="Read the case study"><span>Read the case study</span></span></span><i class="ar"></i></button><a class="more" href="https://github.com/LuQkun/shadowfit" target="_blank" rel="noopener"><span>Code on GitHub<span class="sr"> (opens in a new tab)</span></span><i class="ar"></i></a></div>
+        </div>
+        <div class="pvis" aria-hidden="true"><svg class="part a-sf" viewBox="0 0 420 210" focusable="false"><circle class="b" cx="302" cy="78" r="60"/><rect class="c ph" x="148" y="8" width="118" height="194" rx="20"/><path class="r up" d="M207 38l32 42h-64z"/><rect class="l" x="172" y="100" width="70" height="8"/><rect class="l" x="172" y="118" width="48" height="8"/><rect class="l" x="168" y="158" width="78" height="10"/><rect class="y exp" x="168" y="158" width="78" height="10"/></svg></div>
+      </div>
+      <div class="case" id="cs-shadowfit"><div class="case-in"><div class="cg2">
+        <div>
+          <h4>Overview</h4>
+          <p>A mobile app for logging workouts, themed on Solo Leveling: you train as a &ldquo;hunter&rdquo; with a rank, a level and an EXP bar. Accounts and workouts are stored on the device in SQLite.</p>
+          <h4>My part</h4>
+          <ul class="dec">
+            <li><b>One visual language.</b> A near-black theme with purple, cyan and gold gradients and glowing cards, so every screen feels like part of the same game.</li>
+            <li><b>Status first.</b> The home screen opens on rank, level progress and four stat tiles, with quick actions to start a workout.</li>
+            <li><b>Five tabs, two ways around.</b> Home, Media, Mission (the workout log), Profile and Team, reachable from a bottom bar or a side drawer.</li>
+            <li><b>Content that fits the theme.</b> A media library of workout plans, tips, routines, challenges and nutrition.</li>
+          </ul>
+          <p>Teammates handled the database, testing and documentation.</p>
+          <ul class="chips" aria-label="Tech stack"><li>Flutter</li><li>Dart</li><li>sqflite</li><li>shared_preferences</li></ul>
+        </div>
+        <div>
+          <figure class="dia">
+            <div class="scroll"><svg viewBox="0 0 640 232" role="img" aria-label="Sign-in leads to the main screen, which has a bottom bar and a drawer for five tabs: Home, Media, Mission, Profile and Team. Accounts and workouts are stored in SQLite with sqflite; the session is kept with shared_preferences. I designed the screens, marked in red.">
+              <defs><marker id="ah6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ahf"/></marker></defs>
+              <rect class="bx r" x="12" y="48" width="120" height="48"/><text x="72" y="69" text-anchor="middle">sign in</text><text class="lbl" x="72" y="85" text-anchor="middle">or register</text>
+              <line class="ar2" x1="132" y1="72" x2="162" y2="72" marker-end="url(#ah6)"/>
+              <text class="lbl" x="166" y="20">main screen · bottom bar + drawer</text>
+              <rect class="bd" x="166" y="30" width="462" height="184"/>
+              <rect class="bx r" x="184" y="50" width="78" height="44"/><text x="223" y="77" text-anchor="middle">Home</text><text class="lbl" x="223" y="112" text-anchor="middle">rank, EXP</text>
+              <rect class="bx r" x="270" y="50" width="78" height="44"/><text x="309" y="77" text-anchor="middle">Media</text><text class="lbl" x="309" y="112" text-anchor="middle">plans, tips</text>
+              <rect class="bx r" x="356" y="50" width="78" height="44"/><text x="395" y="77" text-anchor="middle">Mission</text><text class="lbl" x="395" y="112" text-anchor="middle">workout log</text>
+              <rect class="bx r" x="442" y="50" width="78" height="44"/><text x="481" y="77" text-anchor="middle">Profile</text><text class="lbl" x="481" y="112" text-anchor="middle">hunter card</text>
+              <rect class="bx r" x="528" y="50" width="78" height="44"/><text x="567" y="77" text-anchor="middle">Team</text><text class="lbl" x="567" y="112" text-anchor="middle">developers</text>
+              <line class="ar2" x1="395" y1="118" x2="395" y2="148" marker-end="url(#ah6)"/>
+              <rect class="bx" x="300" y="152" width="180" height="44"/><text x="390" y="171" text-anchor="middle">SQLite (sqflite)</text><text class="lbl" x="390" y="187" text-anchor="middle">users · workouts</text>
+              <rect class="bx" x="494" y="152" width="116" height="44"/><text x="552" y="171" text-anchor="middle">session</text><text class="lbl" x="552" y="187" text-anchor="middle">shared_preferences</text>
+              <polyline class="ar2" points="72,96 72,174 296,174" marker-end="url(#ah6)"/>
+              <rect class="bx r" x="12" y="200" width="14" height="14"/><text class="lbl" x="34" y="212">screens I designed</text>
+            </svg></div>
+            <figcaption>Red marks the screens I designed. Teammates built the data layer behind them.<span class="dh" aria-hidden="true">Scroll sideways to see the whole diagram.</span></figcaption>
+          </figure>
+          <div class="shots" data-g="shadowfit">
+            <button class="shot" type="button"><img src="img/sf-home-t.jpg" data-full="img/sf-home.jpg" alt="ShadowFit home screen: hunter status card with rank and level, an EXP progress bar and four stat tiles. The user's name is blurred." width="480" height="300" loading="lazy" decoding="async"><span>Home: rank, level and stats</span></button>
+            <button class="shot" type="button"><img src="img/sf-media-t.jpg" data-full="img/sf-media.jpg" alt="ShadowFit media library showing a five-step mental training plan. The video thumbnail is blurred." width="480" height="300" loading="lazy" decoding="async"><span>Media library</span></button>
+            <button class="shot" type="button"><img src="img/sf-phone-t.jpg" data-full="img/sf-phone.jpg" alt="A phone running ShadowFit's profile screen, with personal details blurred" width="480" height="300" loading="lazy" decoding="async"><span>Running on a phone</span></button>
+          </div>
+        </div>
+      </div></div></div>
+    </article>
+    <article class="proj" id="case-face-analysis">
+      <div class="prow">
+        <div>
+          <p class="kick"><span class="tg">Data analysis</span></p>
+          <h3>Face recognition analysis</h3>
+          <p>A small Python study of how accurately a face recognition system identified 10 samples, and what its two mistakes had in common.</p>
+          <span class="meta">Python · pandas · scikit-learn · 2026</span>
+          <div class="pact"><button class="more cbtn" type="button" aria-expanded="false" aria-controls="cs-face-analysis"><span><span class="swap" data-v="Read the case study"><span>Read the case study</span></span></span><i class="ar"></i></button><a class="more" href="https://github.com/LuQkun/face-biometric-recognition-project" target="_blank" rel="noopener"><span>Code on GitHub<span class="sr"> (opens in a new tab)</span></span><i class="ar"></i></a></div>
+        </div>
+        <div class="pvis" aria-hidden="true"><svg class="part a-fa" viewBox="0 0 420 210" focusable="false"><circle class="s" cx="128" cy="106" r="66"/><rect class="k" x="100" y="84" width="14" height="14"/><rect class="k" x="142" y="84" width="14" height="14"/><rect class="r" x="104" y="128" width="48" height="8"/><rect class="b scan" x="50" y="38" width="156" height="4"/><rect class="b" x="262" y="52" width="24" height="24"/><rect class="r" x="290" y="52" width="24" height="24"/><rect class="c" x="318" y="52" width="24" height="24"/><rect class="c" x="346" y="52" width="24" height="24"/><rect class="c" x="262" y="80" width="24" height="24"/><rect class="b" x="290" y="80" width="24" height="24"/><rect class="c" x="318" y="80" width="24" height="24"/><rect class="r" x="346" y="80" width="24" height="24"/><rect class="c" x="262" y="108" width="24" height="24"/><rect class="c" x="290" y="108" width="24" height="24"/><rect class="b" x="318" y="108" width="24" height="24"/><rect class="c" x="346" y="108" width="24" height="24"/><rect class="c" x="262" y="136" width="24" height="24"/><rect class="c" x="290" y="136" width="24" height="24"/><rect class="c" x="318" y="136" width="24" height="24"/><rect class="b" x="346" y="136" width="24" height="24"/></svg></div>
+      </div>
+      <div class="case" id="cs-face-analysis"><div class="case-in"><div class="cg2">
+        <div>
+          <h4>Overview</h4>
+          <p>Face recognition can fail because of low similarity scores, poor images, lighting or changes in a face. This analysis compares actual and predicted identities to measure accuracy, then looks at the similarity score behind each result.</p>
+          <h4>What the data shows</h4>
+          <ul class="dec">
+            <li><b>80% accuracy.</b> 8 of 10 samples were identified correctly.</li>
+            <li><b>Both errors had the lowest scores.</b> Every correct match scored 0.88 or higher; the two misidentified samples scored 0.62 and 0.55.</li>
+            <li><b>One script, five outputs.</b> Accuracy, a confusion matrix, a classification report, a results CSV and a similarity chart.</li>
+            <li><b>A method exercise.</b> Ten samples are enough to practise the evaluation, not to judge a real system.</li>
+          </ul>
+          <ul class="chips" aria-label="Tech stack"><li>Python</li><li>pandas</li><li>Matplotlib</li><li>scikit-learn</li></ul>
+        </div>
+        <div>
+          <figure class="dia chart">
+            <div class="fc">
+              <p class="ch">Similarity score per sample, highest first</p>
+              <div class="fc-p">
+                <div class="fc-y" aria-hidden="true"><span style="bottom:100%">1.0</span><span style="bottom:50%">0.5</span><span style="bottom:0">0</span></div>
+                <div class="fc-g" role="list" aria-label="Similarity score per sample">
+                  <div class="fc-c" role="listitem" data-tip="S004 · Aina, identified as Aina&#10;similarity 0.96 · correct"><i style="--h:96%"></i><span><u>S0</u>04</span><span class="sr">: Aina, identified correctly, similarity 0.96</span></div>
+                  <div class="fc-c" role="listitem" data-tip="S001 · Ali, identified as Ali&#10;similarity 0.95 · correct"><i style="--h:95%"></i><span><u>S0</u>01</span><span class="sr">: Ali, identified correctly, similarity 0.95</span></div>
+                  <div class="fc-c" role="listitem" data-tip="S008 · Aina, identified as Aina&#10;similarity 0.94 · correct"><i style="--h:94%"></i><span><u>S0</u>08</span><span class="sr">: Aina, identified correctly, similarity 0.94</span></div>
+                  <div class="fc-c" role="listitem" data-tip="S002 · Siti, identified as Siti&#10;similarity 0.92 · correct"><i style="--h:92%"></i><span><u>S0</u>02</span><span class="sr">: Siti, identified correctly, similarity 0.92</span></div>
+                  <div class="fc-c" role="listitem" data-tip="S005 · Ali, identified as Ali&#10;similarity 0.91 · correct"><i style="--h:91%"></i><span><u>S0</u>05</span><span class="sr">: Ali, identified correctly, similarity 0.91</span></div>
+                  <div class="fc-c" role="listitem" data-tip="S010 · Siti, identified as Siti&#10;similarity 0.90 · correct"><i style="--h:90%"></i><span><u>S0</u>10</span><span class="sr">: Siti, identified correctly, similarity 0.90</span></div>
+                  <div class="fc-c" role="listitem" data-tip="S003 · Abu, identified as Abu&#10;similarity 0.89 · correct"><i style="--h:89%"></i><span><u>S0</u>03</span><span class="sr">: Abu, identified correctly, similarity 0.89</span></div>
+                  <div class="fc-c" role="listitem" data-tip="S007 · Abu, identified as Abu&#10;similarity 0.88 · correct"><i style="--h:88%"></i><span><u>S0</u>07</span><span class="sr">: Abu, identified correctly, similarity 0.88</span></div>
+                  <div class="fc-c x" role="listitem" data-tip="S006 · Siti, identified as Aina&#10;similarity 0.62 · misidentified"><b aria-hidden="true">&times;<span><br>0.62</span></b><i style="--h:62%"></i><span><u>S0</u>06</span><span class="sr">: Siti, misidentified as Aina, similarity 0.62</span></div>
+                  <div class="fc-c x" role="listitem" data-tip="S009 · Ali, identified as Siti&#10;similarity 0.55 · misidentified"><b aria-hidden="true">&times;<span><br>0.55</span></b><i style="--h:55%"></i><span><u>S0</u>09</span><span class="sr">: Ali, misidentified as Siti, similarity 0.55</span></div>
+                </div>
+              </div>
+              <ul class="fc-k"><li><i class="ok" aria-hidden="true"></i>Correct (8)</li><li><i class="no" aria-hidden="true"></i>Misidentified (2)</li></ul>
+            </div>
+            <figcaption>Both misses had the lowest scores: S006 (Siti, identified as Aina) and S009 (Ali, identified as Siti). Hover, tap or use the arrow keys on a bar for details.</figcaption>
+          </figure>
+        </div>
+      </div></div></div>
+    </article>
+    <article class="proj" id="case-this-site">
+      <div class="prow">
+        <div>
+          <h3>This site</h3>
+          <p>My portfolio: a remixable Bauhaus-style hero, a security toolbox, a spot-the-vulnerability game, a working terminal, a command palette and live GitHub data, in plain HTML, CSS and JavaScript. Five versions so far.</p>
+          <span class="meta">HTML · CSS · JS · 2026</span>
+          <div class="pact"><button class="more" id="fanb" type="button" aria-controls="cst" aria-expanded="false"><span><span class="swap" id="fanl" data-v="See the versions"><span>See the versions</span></span></span><i class="ar"></i></button><button class="more cbtn" type="button" aria-expanded="false" aria-controls="cs-this-site"><span><span class="swap" data-v="Read the case study"><span>Read the case study</span></span></span><i class="ar"></i></button></div>
+        </div>
+        <div class="pvis cstack" id="cst" aria-label="Versions of this site">
+          <div class="cs" style="background:#f2efe8"><i style="left:14px;top:12px;width:50px;height:50px;border-radius:50%;background:#d62b18"></i><i style="left:74px;top:30px;width:46px;height:46px;background:#1646d3"></i><i style="right:12px;top:14px;width:30px;height:6px;background:#111"></i><b>v1 · light</b></div>
+          <div class="cs" style="background:var(--yel)"><i style="left:0;top:0;width:100%;height:34px;background:repeating-linear-gradient(90deg,#111 0 8px,transparent 8px 16px)"></i><i style="right:18px;top:44px;width:40px;height:40px;border-radius:50%;background:#111"></i><b>v3 · colour</b></div>
+          <div class="cs" style="background:var(--bg)"><i style="left:16px;top:16px;width:56px;height:56px;border-radius:50%;background:var(--red)"></i><i style="left:84px;top:24px;width:54px;height:50px;background:var(--blue);clip-path:polygon(50% 0,100% 100%,0 100%)"></i><b>v5 · dark</b></div>
+        </div>
+      </div>
+      <div class="case" id="cs-this-site"><div class="case-in"><div class="cg2">
+        <div>
+          <h4>Overview</h4>
+          <p>My portfolio: one static page and a few plain scripts, with no framework and no build step. It has gone through five versions, from a light first draft to this dark one.</p>
+          <h4>Decisions</h4>
+          <ul class="dec">
+            <li><b>One scroll loop.</b> Every scroll effect runs from one passive listener and one animation frame, using positions measured once and again only on resize.</li>
+            <li><b>Motion is optional.</b> With reduced motion turned on, animations stop but every feature still works, including the scroll story.</li>
+            <li><b>Outside data stays text.</b> Repository names, descriptions and READMEs from GitHub are inserted as text, never as HTML, so they can&rsquo;t inject markup or scripts.</li>
+            <li><b>A strict Content Security Policy.</b> Scripts can run only from this site and one pinned library file checked with Subresource Integrity, so injected code wouldn&rsquo;t run, and no referrer is sent to other sites.</li>
+            <li><b>Kind to the GitHub API.</b> Unauthenticated requests are limited to 60 an hour, so responses are cached for 30 minutes, and the page falls back to a cached copy or a plain link.</li>
+            <li><b>Tools keep input local.</b> The toolbox decodes, hashes and verifies in the browser, with SHA hashes and JWT signatures through the Web Crypto API, so tokens and passwords pasted into it aren&rsquo;t sent anywhere. The 7,776-word passphrase list loads only when it&rsquo;s first used.</li>
+            <li><b>Unbiased randomness.</b> Generated passwords use <code>crypto.getRandomValues</code> with rejection sampling, so every character is equally likely.</li>
+            <li><b>Keyboard first.</b> The command palette, terminal, skills tabs, toolbox, game and image viewer all work without a mouse.</li>
+          </ul>
+          <ul class="chips" aria-label="Tech stack"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>GitHub REST API</li><li>Web Crypto API</li><li>CSP + SRI</li></ul>
+        </div>
+        <div>
+          <figure class="dia">
+            <div class="scroll"><svg viewBox="0 0 640 346" role="img" aria-label="A static host serves the page and its scripts over HTTPS. In the browser they run the scroll engine, terminal, command palette, skills explorer, security toolbox, spot-the-vulnerability game, password lab and GitHub client. The toolbox and game work locally. The GitHub client calls api.github.com with a 30-minute cache; the password lab sends a five-character prefix to api.pwnedpasswords.com.">
+              <defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ahf"/></marker><marker id="ah2r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ahr"/></marker><marker id="ah2b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ahb"/></marker></defs>
+              <rect class="bx" x="12" y="114" width="112" height="48"/><text x="68" y="135" text-anchor="middle">static host</text><text class="lbl" x="68" y="151" text-anchor="middle">page + scripts</text>
+              <line class="ar2" x1="124" y1="138" x2="226" y2="138" marker-end="url(#ah2)"/><text class="lbl mono" x="166" y="130" text-anchor="middle">HTTPS</text>
+              <text class="lbl" x="212" y="20">Your browser</text>
+              <rect class="bd" x="212" y="30" width="416" height="216"/>
+              <rect class="bx" x="230" y="48" width="182" height="34"/><text x="321" y="69" text-anchor="middle">scroll engine</text>
+              <rect class="bx" x="426" y="48" width="182" height="34"/><text x="517" y="69" text-anchor="middle">terminal</text>
+              <rect class="bx" x="230" y="94" width="182" height="34"/><text x="321" y="115" text-anchor="middle">command palette</text>
+              <rect class="bx" x="426" y="94" width="182" height="34"/><text x="517" y="115" text-anchor="middle">skills explorer</text>
+              <rect class="bx" x="230" y="140" width="182" height="34"/><text x="321" y="161" text-anchor="middle">security toolbox</text>
+              <rect class="bx" x="426" y="140" width="182" height="34"/><text x="517" y="161" text-anchor="middle">spot the vulnerability</text>
+              <rect class="bx r" x="230" y="186" width="182" height="34"/><text x="321" y="207" text-anchor="middle">password lab</text>
+              <rect class="bx b" x="426" y="186" width="182" height="34"/><text x="517" y="207" text-anchor="middle">GitHub client</text>
+              <line class="ar2 acc" x1="321" y1="220" x2="321" y2="294" marker-end="url(#ah2r)"/><text class="lbl acc" x="329" y="268">5-char prefix</text>
+              <line class="ar2 blu" x1="517" y1="220" x2="517" y2="294" marker-end="url(#ah2b)"/><text class="lbl blu" x="525" y="268">cached 30 min</text>
+              <rect class="bx" x="230" y="298" width="182" height="40"/><text class="mono" x="321" y="322" text-anchor="middle">api.pwnedpasswords.com</text>
+              <rect class="bx" x="426" y="298" width="182" height="40"/><text class="mono" x="517" y="322" text-anchor="middle">api.github.com</text>
+            </svg></div>
+            <figcaption>One static page and its scripts run everything in the browser. The toolbox and game work locally; live data comes from GitHub&rsquo;s REST API, cached for 30 minutes.<span class="dh" aria-hidden="true">Scroll sideways to see the whole diagram.</span></figcaption>
+          </figure>
+          <div class="shots" data-g="site">
+            <button class="shot" type="button"><img src="img/site-v5-t.jpg" data-full="img/site-v5.jpg" alt="The hero of this site: name, short bio, tool icons and the Bauhaus tile artwork" width="480" height="300" loading="lazy" decoding="async"><span>The hero, version 5</span></button>
+            <button class="shot" type="button"><img src="img/site-term-t.jpg" data-full="img/site-term.jpg" alt="The terminal after running cvss log4shell and hashid: a 10.0 Critical score, then the likely hash types with their hashcat modes" width="480" height="300" loading="lazy" decoding="async"><span>The terminal</span></button>
+            <button class="shot" type="button"><img src="img/site-mobile-t.jpg" data-full="img/site-mobile.jpg" alt="Three phone screenshots: the hero, the skills explorer and the terminal" width="480" height="300" loading="lazy" decoding="async"><span>On a phone</span></button>
+          </div>
+        </div>
+      </div></div></div>
+    </article>
+  </div>
+</div></section>
+
+<section class="band ghs" id="github" aria-labelledby="ghh"><div class="wrap">
+  <div class="head"><div><h2 id="ghh">GitHub</h2><p class="sub">My public repositories and recent activity, loaded live from GitHub&rsquo;s official API.</p></div><a class="more" id="ghme" href="https://github.com/" target="_blank" rel="noopener"><span>Open my GitHub</span><i class="ar"></i></a></div>
+  <p class="sr" id="ghst" role="status"></p>
+  <div id="ghx"></div>
+</div></section>
+
+<section class="band lab" id="lab"><div class="wrap">
+  <div>
+    <h2>Password lab</h2>
+    <p class="sub">See how long a password would survive an offline attack, then check whether it already shows up in known breaches.</p>
+    <p class="priv">The strength estimate runs in your browser. For the breach check, only the first five characters of the password's SHA-1 hash are sent to Have I Been Pwned (k-anonymity). Even so, don't type a password you actually use.</p>
+    <a class="more" href="#tp-gen"><span>Need a strong one? Use the generator</span><i class="ar"></i></a>
+  </div>
+  <div class="tool" id="tool">
+    <div class="trow">
+      <label for="pw">Password</label>
+      <div class="dd" id="dd">
+        <button class="dd-b" id="ddb" type="button" aria-expanded="false" aria-controls="ddp">Try an example<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="dd-p" id="ddp" role="menu" aria-label="Example passwords">
+          <button class="dd-h" id="ddh" type="button" tabindex="-1">Try an example<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <button class="dd-i" role="menuitem" type="button" data-ex="password123" style="--i:0"><b>password123</b><small>Very common</small></button>
+          <button class="dd-i" role="menuitem" type="button" data-ex="Tr0ub4dor&amp;3" style="--i:1"><b>Tr0ub4dor&amp;3</b><small>Looks clever, isn't</small></button>
+          <button class="dd-i" role="menuitem" type="button" data-ex="correct horse battery staple" style="--i:2"><b>correct horse battery staple</b><small>Four random words</small></button>
+          <button class="dd-i" role="menuitem" type="button" data-ex="random" style="--i:3"><b>Generate a random one</b><small>20 characters from the browser's crypto RNG</small></button>
+        </div>
+      </div>
+    </div>
+    <div class="field" id="field">
+      <input id="pw" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type a password">
+      <button class="ib eye" id="eye" type="button" aria-pressed="false" aria-label="Show password"><svg class="a" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg><svg class="b" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-2.2 3.2M6.6 6.6C3.7 8.4 2 12 2 12s3.6 7 10 7a10 10 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2M2 2l20 20"/></svg></button>
+      <button class="ib clr" id="clr" type="button" aria-label="Clear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="meter" aria-hidden="true"><div class="fill" id="fill"><span class="org"></span></div></div>
+    <div class="stats">
+      <div class="st"><span>Strength</span><b class="swap" id="sl" data-v="—"><span>—</span></b></div>
+      <div class="st"><span>Entropy, bits</span><b class="num" id="bits" data-v="0"><span>0</span></b></div>
+      <div class="st"><span>Cracked in about</span><b class="num" id="ct" data-v="—"><span>—</span></b></div>
+    </div>
+    <p class="warn" id="warn"></p>
+    <p class="src" id="src">Rough estimate at 10 billion guesses a second.</p>
+    <ul class="rules" id="rules"></ul>
+    <p class="src">Composition rules help a little. Length and randomness help far more, which is why the four-word example wins without most of them.</p>
+    <div class="brow">
+      <button class="cta" id="chk" type="button"><span class="swap" id="chkl" data-v="Check breaches"><span>Check breaches</span></span></button>
+      <div class="res" id="res" aria-live="polite"><span class="idle">Not checked yet.</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="kx" id="how" aria-labelledby="kxh">
+  <div class="kx-pin band"><div class="wrap kx-g">
+    <div>
+      <h2 id="kxh">How the breach check stays private</h2>
+      <ol class="kx-steps" id="kxs">
+        <li><button type="button" data-n="1"><b>Start with a password</b><span>This example uses hunter2.</span></button></li>
+        <li><button type="button" data-n="2"><b>Hash it in the browser</b><span>SHA-1 turns it into 40 hex characters.</span></button></li>
+        <li><button type="button" data-n="3"><b>Send only the first five</b><span>The API only sees F3BBB, a prefix shared by hundreds of unrelated hashes.</span></button></li>
+        <li><button type="button" data-n="4"><b>Compare the rest locally</b><span>Hundreds of suffixes come back. If the other 35 characters are on the list, the password has been in a breach.</span></button></li>
+      </ol>
+      <p class="kx-cap" id="kxcap" aria-hidden="true"></p>
+    </div>
+    <div class="kx-d" id="kxd" aria-hidden="true">
+      <div class="ks"><small>Password (example)</small><span class="chip">hunter2</span></div>
+      <i class="wire"></i>
+      <div class="ks"><small>SHA-1 hash</small><code class="hash" id="hash"></code></div>
+      <i class="wire"></i>
+      <div class="ks lanes"><div class="lane l1"><small>Sent to the API</small><code>F3BBB</code></div><div class="lane l2"><small>Stays in your browser</small><code>D66A63…E21D</code></div></div>
+      <i class="wire"></i>
+      <div class="ks"><small>What comes back (illustration)</small><div class="rows" id="rows"></div></div>
+    </div>
+  </div></div>
+</section>
+
+<section class="band tools" id="tools" aria-labelledby="toh"><div class="wrap">
+  <div class="head">
+    <div>
+      <h2 id="toh">Security toolbox</h2>
+      <p class="sub">Encode and decode text, read a JWT, hash text or files, identify a hash, make strong passwords and score a vulnerability with CVSS 3.1. It all runs in your browser: nothing you paste here leaves the page.</p>
+    </div>
+    <div class="sniff">
+      <label for="sniff">Not sure what something is?</label>
+      <div class="field"><input id="sniff" class="mono" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste a token, hash or encoded text" aria-describedby="sniffr"></div>
+      <p class="tmsg" id="sniffr" aria-live="polite">It will open in the right tool.</p>
+    </div>
+  </div>
+  <div class="tbx" id="tbx">
+    <div class="tbt" role="tablist" aria-label="Tools" id="tbt"><button type="button" role="tab" id="tt-enc" aria-controls="tp-enc" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 4l-4 16"/></svg><span>Encode</span></button><button type="button" role="tab" id="tt-jwt" aria-controls="tp-jwt" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3 20 3M16 7l3 3M13.5 9.5l2 2"/></svg><span>JWT</span></button><button type="button" role="tab" id="tt-hash" aria-controls="tp-hash" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></svg><span>Hash</span></button><button type="button" role="tab" id="tt-id" aria-controls="tp-id" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M7 12h10"/></svg><span>Identify</span></button><button type="button" role="tab" id="tt-gen" aria-controls="tp-gen" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path stroke-width="3" d="M8 8h.01M16 8h.01M12 12h.01M8 16h.01M16 16h.01"/></svg><span>Passwords</span></button><button type="button" role="tab" id="tt-cvss" aria-controls="tp-cvss" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.6 18.4a9 9 0 1 1 14.8 0"/><path d="m12 14 4-5"/><circle cx="12" cy="14" r="1.6"/></svg><span>CVSS 3.1</span></button></div>
+
+    <div class="tp" role="tabpanel" id="tp-enc" aria-labelledby="tt-enc">
+      <div class="tp-bar">
+        <fieldset class="seg" id="encf"><legend class="sr">Format</legend><label><input type="radio" name="encf" value="b64" checked><span>Base64</span></label><label><input type="radio" name="encf" value="b64url"><span>Base64URL</span></label><label><input type="radio" name="encf" value="url"><span>URL</span></label><label><input type="radio" name="encf" value="hex"><span>Hex</span></label><label><input type="radio" name="encf" value="html"><span>HTML</span></label><label><input type="radio" name="encf" value="bin"><span>Binary</span></label><label><input type="radio" name="encf" value="rot13"><span>ROT13</span></label></fieldset>
+        <fieldset class="seg two" id="encd"><legend class="sr">Direction</legend><label><input type="radio" name="encd" value="enc" checked><span>Encode</span></label><label><input type="radio" name="encd" value="dec"><span>Decode</span></label></fieldset>
+      </div>
+      <div class="io2">
+        <div class="iob"><label for="encin">Input</label><textarea id="encin" class="ta" rows="6" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type or paste text"></textarea></div>
+        <button class="swp" id="encsw" type="button" aria-label="Swap: use the output as the input" title="Swap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg></button>
+        <div class="iob"><label for="encout">Output</label><textarea id="encout" class="ta" rows="6" readonly placeholder="The result shows up here"></textarea></div>
+      </div>
+      <div class="tp-ft"><p class="tmsg" id="encmsg"></p><button class="tbtn" id="enccp" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy output</span></button></div>
+    </div>
+
+    <div class="tp" role="tabpanel" id="tp-jwt" aria-labelledby="tt-jwt" hidden>
+      <div class="tp-row"><label for="jwin">Token</label><div class="exs"><span>Try:</span><button type="button" class="tex" data-jwt="demo">HS256 with a weak secret</button><button type="button" class="tex" data-jwt="none">alg: none</button></div></div>
+      <textarea id="jwin" class="ta" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste a JWT, such as eyJhbGciOi…"></textarea>
+      <p class="tmsg" id="jwmsg">Header and payload are only Base64URL-encoded, so anyone holding a token can read them.</p>
+      <div class="jw-out" id="jwout"></div>
+      <div class="jw-v" id="jwv" hidden>
+        <label for="jwsec">Check the signature with a secret</label>
+        <div class="jw-vr"><div class="field"><input id="jwsec" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Shared secret"></div><button class="tbtn" id="jwvb" type="button">Verify</button></div>
+        <p class="tmsg" id="jwvm" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div class="tp" role="tabpanel" id="tp-hash" aria-labelledby="tt-hash" hidden>
+      <div class="tp-bar"><fieldset class="seg two" id="hsrc"><legend class="sr">What to hash</legend><label><input type="radio" name="hsrc" value="text" checked><span>Text</span></label><label><input type="radio" name="hsrc" value="file"><span>File</span></label></fieldset></div>
+      <div id="hstx"><label class="sr" for="hsin">Text to hash</label><textarea id="hsin" class="ta" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type or paste text to hash"></textarea></div>
+      <label class="drop" id="hsdrop" hidden><input type="file" id="hsfile"><span class="dz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M6 9l6-6 6 6M5 21h14"/></svg><span><b>Choose a file</b> or drop one here</span></span><small id="hsfn">Up to 200 MB. It is read in your browser and never uploaded.</small></label>
+      <ul class="hsl" id="hsl" aria-live="polite"><li data-a="MD5"><span class="hsa">MD5</span><code class="hsv"></code><button class="ib cpy" type="button" aria-label="Copy the MD5 hash" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></li><li data-a="SHA-1"><span class="hsa">SHA-1</span><code class="hsv"></code><button class="ib cpy" type="button" aria-label="Copy the SHA-1 hash" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></li><li data-a="SHA-256"><span class="hsa">SHA-256</span><code class="hsv"></code><button class="ib cpy" type="button" aria-label="Copy the SHA-256 hash" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></li><li data-a="SHA-384"><span class="hsa">SHA-384</span><code class="hsv"></code><button class="ib cpy" type="button" aria-label="Copy the SHA-384 hash" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></li><li data-a="SHA-512"><span class="hsa">SHA-512</span><code class="hsv"></code><button class="ib cpy" type="button" aria-label="Copy the SHA-512 hash" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></li></ul>
+      <div class="cmp"><label for="hscmp">Compare with a published checksum</label><div class="field"><input id="hscmp" class="mono" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste the expected hash"></div><p class="tmsg" id="hscm" aria-live="polite"></p></div>
+      <p class="src">MD5 and SHA-1 are broken against deliberate collisions. They still catch accidental damage, but use SHA-256 or stronger when it matters.</p>
+    </div>
+
+    <div class="tp" role="tabpanel" id="tp-id" aria-labelledby="tt-id" hidden>
+      <div class="tp-row"><label for="idin">Hash</label><div class="exs" id="idex"><span>Try:</span></div></div>
+      <div class="field"><input id="idin" class="mono" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste a hash, such as $2b$12$…"></div>
+      <div class="id-out" id="idout" aria-live="polite"></div>
+    </div>
+
+    <div class="tp" role="tabpanel" id="tp-gen" aria-labelledby="tt-gen" hidden>
+      <div class="tp-bar"><fieldset class="seg two" id="gmode"><legend class="sr">Kind</legend><label><input type="radio" name="gmode" value="pass" checked><span>Random characters</span></label><label><input type="radio" name="gmode" value="phrase"><span>Passphrase</span></label></fieldset></div>
+      <div class="gout"><output id="gout" class="mono"></output><div class="gbt"><button class="ib" id="gre" type="button" aria-label="Make another"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg></button><button class="ib" id="gcp" type="button" aria-label="Copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div></div>
+      <div class="meter" aria-hidden="true"><div class="fill" id="gfill"><span class="org"></span></div></div>
+      <p class="gst"><b class="num" id="gbits" data-v="0"><span>0</span></b> bits of entropy · <span class="swap" id="gsl" data-v="—"><span>—</span></span> · <span id="gtime">—</span></p>
+      <div class="gopt" id="gop">
+        <div class="rng"><label for="glen">Length</label><input type="range" id="glen" min="8" max="64" value="20"><output id="glv" for="glen">20</output></div>
+        <div class="cks"><label class="ck"><input type="checkbox" id="gc-lower" checked><span class="cb"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" pathLength="1"/></svg></span>a–z</label><label class="ck"><input type="checkbox" id="gc-upper" checked><span class="cb"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" pathLength="1"/></svg></span>A–Z</label><label class="ck"><input type="checkbox" id="gc-digits" checked><span class="cb"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" pathLength="1"/></svg></span>0–9</label><label class="ck"><input type="checkbox" id="gc-symbols" checked><span class="cb"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" pathLength="1"/></svg></span>Symbols</label><label class="ck"><input type="checkbox" id="gc-similar"><span class="cb"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" pathLength="1"/></svg></span>Skip look-alikes (I l 1 O 0 o)</label></div>
+      </div>
+      <div class="gopt" id="gph" hidden>
+        <div class="rng"><label for="gwn">Words</label><input type="range" id="gwn" min="4" max="10" value="6"><output id="gwv" for="gwn">6</output></div>
+        <fieldset class="sg"><legend>Between words</legend><div class="seg two"><label><input type="radio" name="gsep" value="-" checked><span>-</span></label><label><input type="radio" name="gsep" value=" "><span>space</span></label><label><input type="radio" name="gsep" value="."><span>.</span></label><label><input type="radio" name="gsep" value="_"><span>_</span></label></div></fieldset>
+        <div class="cks"><label class="ck"><input type="checkbox" id="gcap"><span class="cb"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" pathLength="1"/></svg></span>Capitalize</label><label class="ck"><input type="checkbox" id="gdig"><span class="cb"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" pathLength="1"/></svg></span>Add a digit</label></div>
+      </div>
+      <div class="brow"><button class="cta" id="gtest" type="button">Test it in the password lab</button><p class="src" id="gsrc"></p></div>
+    </div>
+
+    <div class="tp" role="tabpanel" id="tp-cvss" aria-labelledby="tt-cvss" hidden>
+      <div class="cvs">
+        <div class="cvs-m" id="cvsm"></div>
+        <div class="cvs-r">
+          <div class="cvs-card" id="cvcard">
+            <p class="cvs-k">CVSS 3.1 base score</p>
+            <div class="cvs-n"><b class="num" id="cvn" data-v=""></b><span class="sev" id="cvsev"><i></i><span class="swap" id="cvsl" data-v=""></span></span></div>
+            <div class="cvs-bar" aria-hidden="true"><span></span><span></span><span></span><span></span><i id="cvmk"></i></div>
+            <div class="cvs-sc" aria-hidden="true"><span>0</span><span>4</span><span>7</span><span>9</span><span>10</span></div>
+            <dl class="cvs-sub"><div><dt>Impact</dt><dd id="cvi"></dd></div><div><dt>Exploitability</dt><dd id="cve"></dd></div></dl>
+          </div>
+          <div class="cvs-x">
+            <label for="cvv">Vector string</label>
+            <div class="field"><input id="cvv" class="mono" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="cvm"><button class="ib" id="cvcp" type="button" aria-label="Copy the vector"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div>
+            <p class="tmsg" id="cvm" aria-live="polite">Paste a vector to load it, or change the metrics.</p>
+            <p class="cvs-k">Real vulnerabilities, as scored by NVD</p>
+            <div class="exl" id="cvex"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band spot" id="spot" aria-labelledby="sph"><div class="wrap">
+  <div class="head">
+    <div>
+      <h2 id="sph">Spot the vulnerability</h2>
+      <p class="sub">Six short snippets of web code in Python, JavaScript and PHP. Pick the line that makes each one exploitable, name the weakness, then see the fix.</p>
+    </div>
+    <p class="tg" id="spbest" hidden></p>
+  </div>
+  <div class="game" id="game">
+    <div class="g-top"><span class="g-r" id="grd"></span><ol class="g-dots" id="gdots" aria-hidden="true"></ol><span class="g-ctx" id="gctx"></span><span class="g-s">Score <b class="num" id="gsc" data-v="0"><span>0</span></b></span></div>
+    <div class="g-b" id="gb">
+      <div class="g-cw">
+        <p class="g-q" id="gq1"><b>1</b><span>Pick the line that makes this exploitable.</span></p>
+        <div class="code" id="gcode" role="group" aria-labelledby="gq1"></div>
+        <p class="g-leg" id="gleg" aria-hidden="true" hidden></p>
+      </div>
+      <div class="g-side">
+        <p class="g-q" id="gq2"><b>2</b><span>What kind of weakness is it?</span></p>
+        <div class="g-opts" id="gopts" role="group" aria-labelledby="gq2"></div>
+        <p class="tmsg" id="ghint" aria-live="polite"></p>
+        <div class="g-rev" id="grev" hidden></div>
+      </div>
+    </div>
+    <div class="g-end" id="gend" hidden></div>
+  </div>
+</div></section>
+
+<section class="band term" id="terminal"><div class="wrap">
+  <div>
+    <h2>Terminal</h2>
+    <p class="sub">A small Linux-style shell for this site. Type a command or tap one below: <code>help</code> lists them all, <code>Tab</code> completes, and <code>↑</code> <code>↓</code> bring back earlier commands.</p>
+    <div class="qk" id="qk"></div>
+  </div>
+  <div class="win">
+    <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>luqman@bcss: ~</span></div>
+    <div id="out" role="log" aria-live="polite" aria-label="Terminal output" tabindex="0"></div>
+    <form class="pr" id="tf"><label for="cmd"><span class="hu">luqman@bcss:</span><span id="cwd">~</span>$</label><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="help" aria-describedby="cmdh"><span class="sr" id="cmdh">Type a command and press Enter. Tab completes, arrow keys bring back earlier commands, Escape clears the line. Shift+Tab leaves the terminal.</span></form>
+  </div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+  <h2>Contact</h2>
+  <p class="sub" id="csub">LinkedIn is the best place to reach me for now.</p>
+  <div class="cgrid" id="cg"><noscript><p class="sub"><a href="https://www.linkedin.com/in/luqmanul-hafiz-ahmad-fairul-4256b7325" rel="me">LinkedIn</a> · <a href="https://github.com/LuQkun" rel="me">github.com/LuQkun</a></p></noscript></div>
+  <div class="giant" aria-hidden="true"><span id="gname">Luqmanul Hafiz</span></div>
+  <footer>
+    <a class="logo" href="#top"><svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#f2efe8"/><circle cx="13" cy="13" r="9" fill="#ff4b36"/><rect x="22" y="4" width="14" height="14" fill="#ffc21a"/><path d="M4 36L18 22V36Z" fill="#4d7cff"/><path d="M22 22h14v14A14 14 0 0 1 22 22z" fill="#111"/></svg>Luqmanul Hafiz Ahmad Fairul</a>
+    <div class="fr">
+      <button class="like" id="like" type="button" aria-pressed="false"><span class="hrt" aria-hidden="true"><svg class="o" viewBox="0 0 24 24"><path d="M12 20.5s-7.6-4.6-9.5-9.4C1 7.4 3.4 4 6.9 4c2.1 0 3.9 1.1 5.1 2.9C13.2 5.1 15 4 17.1 4c3.5 0 5.9 3.4 4.4 7.1-1.9 4.8-9.5 9.4-9.5 9.4z"/></svg><svg class="f" viewBox="0 0 24 24"><path d="M12 20.5s-7.6-4.6-9.5-9.4C1 7.4 3.4 4 6.9 4c2.1 0 3.9 1.1 5.1 2.9C13.2 5.1 15 4 17.1 4c3.5 0 5.9 3.4 4.4 7.1-1.9 4.8-9.5 9.4-9.5 9.4z"/></svg></span><span class="swap" id="likel" data-v="Like this site"><span>Like this site</span></span></button>
+      <span>© 2026 · All rights reserved · <a href="#top">Back to top</a></span>
+    </div>
+  </footer>
+</div></section>
+</main>
+
+<div class="fab" id="fab">
+  <div class="fm" id="fm">
+    <button type="button" data-a="top" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+    <button type="button" data-a="lab" aria-label="Password lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="11" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></button>
+    <button type="button" data-a="terminal" aria-label="Terminal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6M12 19h8"/></svg></button>
+    <button type="button" data-a="copy" class="cp" aria-label="Copy LinkedIn link"><svg class="a" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="b" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+  </div>
+  <button class="fb" id="fb" type="button" aria-expanded="false" aria-controls="fm" aria-label="Quick actions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+</div>
+
+<div id="toasts" aria-live="polite"></div>
+
+<dialog class="pal" id="pal" aria-label="Command palette">
+  <div class="pal-in">
+    <div class="pal-s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="palq" type="text" role="combobox" aria-expanded="true" aria-controls="pall" aria-autocomplete="list" aria-label="Search the site" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="Search sections, projects, skills and repos"><button id="palx" type="button" aria-label="Close, Esc"><kbd>Esc</kbd></button></div>
+    <div class="pal-l" id="pall" role="listbox" aria-label="Results"></div>
+    <div class="pal-f" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd>move</span><span><kbd>↵</kbd>open</span><span><kbd>&gt;</kbd>run a terminal command</span><span><kbd>Esc</kbd>close</span></div>
+    <p class="sr" id="palst" role="status"></p>
+  </div>
+</dialog>
+<dialog id="lb" aria-labelledby="lbc">
+  <div class="lb-in">
+    <figure class="lb-fig"><img id="lbi" alt="" width="1600" height="1000"><figcaption id="lbc"></figcaption></figure>
+    <div class="lb-bar"><span class="lb-n" id="lbn" aria-live="polite"></span><button class="lb-b" id="lbp" type="button" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></button><button class="lb-b" id="lbx" type="button" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button class="lb-b" id="lbq" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  </div>
+</dialog>
+
+<script src="tools.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
